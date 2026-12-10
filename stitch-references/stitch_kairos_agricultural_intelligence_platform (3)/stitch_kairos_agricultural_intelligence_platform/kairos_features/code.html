@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Features — KAIROS Agricultural Intelligence Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#285C35',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#1E4628',
+        'on-primary-deep': '#FFFFFF',
+        'leaf-green': '#4F9D45',
+        'on-leaf-green': '#0F2612',
+        'harvest-green': '#78B947',
+        'on-harvest-green': '#13260B',
+        'secondary': '#F5C542',
+        'on-secondary': '#243B2A',
+        'harvest-orange': '#E99A35',
+        'on-harvest-orange': '#243B2A',
+        'sky-blue': '#76BCE5',
+        'on-sky-blue': '#142B3B',
+        'earth-brown': '#C9794B',
+        'on-earth-brown': '#1F120A',
+        'soft-gold': '#FFF7DD',
+        'on-soft-gold': '#243B2A',
+        'background': '#FFFDF5',
+        'on-background': '#243B2A',
+        'surface': '#FFFFFF',
+        'on-surface': '#243B2A',
+        'soft-green': '#F0F7E9',
+        'on-soft-green': '#243B2A',
+        'muted-surface': '#F4F6EE',
+        'on-muted-surface': '#243B2A',
+        'text-secondary': '#536153',
+        'text-muted': '#849084',
+        'border-subtle': '#E2EAE0',
+        'success': '#285C35',
+        'on-success': '#FFFFFF',
+        'warning': '#E99A35',
+        'on-warning': '#243B2A',
+        'danger': '#C9794B',
+        'on-danger': '#1F120A',
+        'info': '#76BCE5',
+        'on-info': '#142B3B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'lg': '14px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'card': '24px',
+        'lg': '32px',
+        'xl': '48px',
+        'section-mobile': '56px',
+        'page-desktop': '64px',
+        'section-desktop': '88px',
+      },
+      fontFamily: {
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-hero': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'headline-hero-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.7px', fontWeight: '800' }],
+        'headline-page': ['34px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-page-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-section': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-card': ['18px', { lineHeight: '25px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'interactive': '150ms',
+        'panel-enter': '280ms',
+        'scroll-reveal': '550ms',
+        'chart-draw': '900ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'panel-enter': '0ms',
+        'scroll-reveal': '0ms',
+        'chart-draw': '0ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'scroll-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'chart-draw': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    .liquid-glass-island {
+      background: linear-gradient(135deg, rgba(255, 253, 245, 0.78) 0%, rgba(240, 247, 233, 0.64) 50%, rgba(255, 247, 221, 0.72) 100%);
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 12px 32px rgba(24, 59, 42, 0.12), 0 2px 8px rgba(24, 59, 42, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.92), inset 0 -1px 1px rgba(40, 92, 53, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Floating Dynamic Island Liquid-Glass Navigation -->
+  <header class="sticky top-4 z-30 px-md md:px-lg pointer-events-none -mb-[68px]">
+    <div class="pointer-events-auto max-w-[1140px] mx-auto px-md md:px-lg h-[68px] rounded-pill liquid-glass-island flex items-center justify-between gap-md">
+      <a href="../landing/LandingPage.html" class="inline-flex items-center gap-sm text-primary rounded-pill px-xs py-xs">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="6" fill="#285C35"></rect>
+          <path d="M8.5 19.5C8.5 13.5 12.5 9.5 19.5 8.5C18.5 15.5 14.5 19.5 8.5 19.5Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M8.5 19.5L14 14" stroke="#F5C542" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+        <span data-design-text-token="headline-card" class="font-headline text-headline-card text-primary tracking-tight">KAIROS</span>
+      </a>
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-xs">
+        <a href="../landing/LandingPage.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary hover:bg-surface/60 px-md py-xs rounded-pill transition-colors duration-interactive">Home</a>
+        <a href="Features.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary px-md py-xs rounded-pill bg-surface/80 transition-colors duration-interactive">Features</a>
+        <a href="../market-insights/MarketInsights.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary hover:bg-surface/60 px-md py-xs rounded-pill transition-colors duration-interactive">Market Insights</a>
+        <a href="../about/About.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary hover:bg-surface/60 px-md py-xs rounded-pill transition-colors duration-interactive">About</a>
+        <a href="../contact-us/ContactUs.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary hover:bg-surface/60 px-md py-xs rounded-pill transition-colors duration-interactive">Contact</a>
+      </nav>
+      <div class="flex items-center gap-xs">
+        <a href="../login/Login.html" class="inline-flex items-center justify-center h-10 px-md rounded-pill text-primary font-label text-label-lg hover:bg-surface/70 transition-colors duration-interactive">
+          <span data-design-text-token="label-lg">Login</span>
+        </a>
+        <a href="../registration/Registration.html" class="inline-flex items-center justify-center h-10 px-lg rounded-pill bg-primary text-on-primary font-label text-label-lg hover:bg-primary-deep transition-colors duration-interactive">
+          <span data-design-text-token="label-lg">Get Started</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="border-b border-border-subtle" style="background-image: linear-gradient(120deg, rgba(255, 253, 245, 0.92) 0%, rgba(240, 247, 233, 0.87) 100%), url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrChPYvwybYPJ7cj42Z84HFVQmelLGMbrL6Hms3RsmWyVqfOEpu8ZJ_mQOqGVkmcqFnf0KYrSQTbPKcCEwQMM4MRpGKXPFGBI0SBmaubaUJAZFfuS9UE1H0hwp1Xtp2_Hj4E1RWDL4NWPMnCNyi_aXM9fZ_uNDZoAJ_rthSuJE-NUCMFiMnPl8Ux46269n7d6umnaIh_p4vf7uPt6eJycOi1OhWYtoACu1jLNBidLD7QcnvjJOUjaGQEbqg&#39;); background-size: cover; background-position: center;">
+      <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-page-desktop pt-[124px] pb-section-mobile lg:pt-[144px] lg:pb-section-desktop flex flex-col gap-xl">
+        <div class="max-w-2xl flex flex-col gap-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary px-sm py-xs rounded-pill bg-surface border border-border-subtle w-fit">Platform Capabilities</span>
+          <h1 data-design-text-token="headline-hero" class="font-headline text-headline-hero-mobile lg:text-headline-hero text-on-background text-balance">
+            Intelligent tools for every <em class="italic font-semibold text-primary underline decoration-secondary decoration-4 underline-offset-4">harvest cycle.</em>
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+            From mandi price comparisons and 14-day forecasting to voice-guided crop listing and verified buyer discovery.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+          <article class="bg-surface border border-border-subtle border-t-4 border-t-leaf-green rounded-lg p-card flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <span class="w-10 h-10 rounded bg-soft-green text-primary inline-flex items-center justify-center"><i data-lucide="bar-chart-3" class="w-5 h-5" stroke-width="1.8" aria-hidden="true"></i></span>
+              <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Live Mandi Intelligence</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Compare daily modal, min, and max prices across 24 regional APMC mandis with instant movement indicators.</p>
+            </div>
+            <a href="../market-insights/MarketInsights.html" class="font-label text-label-sm text-primary inline-flex items-center gap-xs hover:underline">Explore Market Insights <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="bg-surface border border-border-subtle border-t-4 border-t-secondary rounded-lg p-card flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <span class="w-10 h-10 rounded bg-soft-gold text-on-soft-gold inline-flex items-center justify-center"><i data-lucide="trending-up" class="w-5 h-5" stroke-width="1.8" aria-hidden="true"></i></span>
+              <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">14-Day Price Forecasting</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Confidence-scored price curves and Best Time to Sell advisories tailored to your crop variety and district.</p>
+            </div>
+            <a href="../farmer-dashboard/FarmerDashboard.html" class="font-label text-label-sm text-primary inline-flex items-center gap-xs hover:underline">Open Farmer Workspace <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="bg-surface border border-border-subtle border-t-4 border-t-sky-blue rounded-lg p-card flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <span class="w-10 h-10 rounded bg-info text-on-info inline-flex items-center justify-center"><i data-lucide="shield-check" class="w-5 h-5" stroke-width="1.8" aria-hidden="true"></i></span>
+              <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">KYC-Verified Buyers</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Trade directly with GST and APMC-verified millers, exporters, and wholesale procurement teams.</p>
+            </div>
+            <a href="../buyer-dashboard/BuyerDashboard.html" class="font-label text-label-sm text-primary inline-flex items-center gap-xs hover:underline">Open Buyer Workspace <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="bg-surface border border-border-subtle border-t-4 border-t-primary rounded-lg p-card flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <span class="w-10 h-10 rounded bg-soft-green text-primary inline-flex items-center justify-center"><i data-lucide="mic" class="w-5 h-5" stroke-width="1.8" aria-hidden="true"></i></span>
+              <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Multilingual Voice Assistant</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Ask for today&#39;s paddy or wheat rates and create crop listings using natural voice in English or தமிழ்.</p>
+            </div>
+            <span class="font-label text-label-sm text-text-secondary">Built into Farmer Portal</span>
+          </article>
+
+          <article class="bg-surface border border-border-subtle border-t-4 border-t-harvest-orange rounded-lg p-card flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <span class="w-10 h-10 rounded bg-soft-gold text-earth-brown inline-flex items-center justify-center"><i data-lucide="handshake" class="w-5 h-5" stroke-width="1.8" aria-hidden="true"></i></span>
+              <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Structured Negotiations</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Compare counter-offers side by side with clear moisture tolerance, grading, and pickup terms.</p>
+            </div>
+            <span class="font-label text-label-sm text-text-secondary">Zero hidden brokerage</span>
+          </article>
+
+          <article class="bg-surface border border-border-subtle border-t-4 border-t-earth-brown rounded-lg p-card flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <span class="w-10 h-10 rounded bg-soft-green text-primary inline-flex items-center justify-center"><i data-lucide="truck" class="w-5 h-5" stroke-width="1.8" aria-hidden="true"></i></span>
+              <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Farm-Gate Delivery Tracking</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Track vehicle dispatch, weighbridge receipts, and transparent digital settlement milestones.</p>
+            </div>
+            <span class="font-label text-label-sm text-text-secondary">End-to-end visibility</span>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="bg-surface border-t border-border-subtle">
+    <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-page-desktop py-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
+      <div class="flex flex-col gap-xs">
+        <span data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">KAIROS</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Grow smarter. Sell at the right moment.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-lg">
+        <a href="Features.html" class="font-body text-body-sm text-primary">Features</a>
+        <a href="../market-insights/MarketInsights.html" class="font-body text-body-sm text-text-secondary hover:text-primary">Market Insights</a>
+        <a href="../farmer-dashboard/FarmerDashboard.html" class="font-body text-body-sm text-text-secondary hover:text-primary">Farmer Portal</a>
+        <a href="../buyer-dashboard/BuyerDashboard.html" class="font-body text-body-sm text-text-secondary hover:text-primary">Buyer Portal</a>
+        <a href="../admin-dashboard/AdminDashboard.html" class="font-body text-body-sm text-text-secondary hover:text-primary">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+
+</body></html>

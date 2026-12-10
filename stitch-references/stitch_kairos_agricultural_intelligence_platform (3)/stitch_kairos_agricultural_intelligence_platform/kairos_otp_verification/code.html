@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTP Verification — KAIROS Agricultural Intelligence Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#285C35',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#1E4628',
+        'on-primary-deep': '#FFFFFF',
+        'leaf-green': '#4F9D45',
+        'on-leaf-green': '#0F2612',
+        'harvest-green': '#78B947',
+        'on-harvest-green': '#13260B',
+        'secondary': '#F5C542',
+        'on-secondary': '#243B2A',
+        'harvest-orange': '#E99A35',
+        'on-harvest-orange': '#243B2A',
+        'sky-blue': '#76BCE5',
+        'on-sky-blue': '#142B3B',
+        'earth-brown': '#C9794B',
+        'on-earth-brown': '#1F120A',
+        'soft-gold': '#FFF7DD',
+        'on-soft-gold': '#243B2A',
+        'background': '#FFFDF5',
+        'on-background': '#243B2A',
+        'surface': '#FFFFFF',
+        'on-surface': '#243B2A',
+        'soft-green': '#F0F7E9',
+        'on-soft-green': '#243B2A',
+        'muted-surface': '#F4F6EE',
+        'on-muted-surface': '#243B2A',
+        'text-secondary': '#536153',
+        'text-muted': '#849084',
+        'border-subtle': '#E2EAE0',
+        'success': '#285C35',
+        'on-success': '#FFFFFF',
+        'warning': '#E99A35',
+        'on-warning': '#243B2A',
+        'danger': '#C9794B',
+        'on-danger': '#1F120A',
+        'info': '#76BCE5',
+        'on-info': '#142B3B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'lg': '14px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'card': '24px',
+        'lg': '32px',
+        'xl': '48px',
+        'section-mobile': '56px',
+        'page-desktop': '64px',
+        'section-desktop': '88px',
+      },
+      fontFamily: {
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-hero': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'headline-hero-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.7px', fontWeight: '800' }],
+        'headline-page': ['34px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-page-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-section': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-card': ['18px', { lineHeight: '25px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'interactive': '150ms',
+        'panel-enter': '280ms',
+        'scroll-reveal': '550ms',
+        'chart-draw': '900ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'panel-enter': '0ms',
+        'scroll-reveal': '0ms',
+        'chart-draw': '0ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'scroll-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'chart-draw': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    .liquid-glass-island {
+      background: linear-gradient(135deg, rgba(255, 253, 245, 0.78) 0%, rgba(240, 247, 233, 0.64) 50%, rgba(255, 247, 221, 0.72) 100%);
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 12px 32px rgba(24, 59, 42, 0.12), 0 2px 8px rgba(24, 59, 42, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.92), inset 0 -1px 1px rgba(40, 92, 53, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px] flex flex-col" style="background-image: linear-gradient(125deg, rgba(255, 253, 245, 0.93) 0%, rgba(240, 247, 233, 0.87) 60%, rgba(255, 247, 221, 0.85) 100%), url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrDrXuMLdX9vJHddWvqcrd3mFbOMsijm0NBTxUG79Qi-meN1SJgUnO0JopW7P9utBvO2SyS0yWL7H6qWyAoPvTk4_PjF0nt4ANyzQcVjZxpgspqs5Tvcr56_Jah5OpmMHr56OHNv7wH_VtPKu7Fnf0eu36RdwAaAyBXa_ccUJpT06Lkpl5o7uSnFB7gcqiyFns9W_TPkCUrzo7PHrA48s2AwoxXVOv2pqxqgMvUwaNS2P917ntMuaZ9qBJi4_4KVdaRdovSe&#39;); background-size: cover; background-position: center; background-attachment: fixed;" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="sticky top-4 z-30 px-md md:px-lg pointer-events-none">
+    <div class="pointer-events-auto max-w-[1140px] mx-auto px-md md:px-lg h-[68px] rounded-pill liquid-glass-island flex items-center justify-between gap-md">
+      <a href="../landing/LandingPage.html" class="inline-flex items-center gap-sm text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-pill px-xs py-xs">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="6" fill="#285C35"></rect>
+          <path d="M8.5 19.5C8.5 13.5 12.5 9.5 19.5 8.5C18.5 15.5 14.5 19.5 8.5 19.5Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M8.5 19.5L14 14" stroke="#F5C542" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+        <span data-design-text-token="headline-card" class="font-headline text-headline-card text-primary tracking-tight">KAIROS</span>
+      </a>
+      <a href="../login/Login.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:underline px-sm">Back to Sign In</a>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-md md:px-lg py-xl">
+    <section class="max-w-[480px] w-full bg-surface border border-border-subtle rounded-lg p-lg md:p-xl shadow-sm flex flex-col gap-lg">
+      <div class="flex flex-col gap-sm">
+        <span class="w-12 h-12 rounded-lg bg-soft-green text-primary inline-flex items-center justify-center">
+          <i data-lucide="shield-check" class="w-6 h-6" stroke-width="1.8" aria-hidden="true"></i>
+        </span>
+        <h1 data-design-text-token="headline-page" class="font-headline text-headline-page-mobile text-on-surface">
+          Verify your <em class="italic font-semibold text-primary">number</em>
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+          We sent a 6-digit SMS verification code to <strong class="text-on-surface font-semibold">+91 98421 55210</strong>.
+        </p>
+      </div>
+
+      <form action="../farmer-dashboard/FarmerDashboard.html" class="flex flex-col gap-md">
+        <div class="grid grid-cols-6 gap-xs sm:gap-sm">
+          <input type="text" maxlength="1" value="4" aria-label="Digit 1" class="h-12 text-center rounded-sm border border-primary bg-background font-headline text-headline-card text-on-surface focus:border-primary focus:ring-0 tabular-nums">
+          <input type="text" maxlength="1" value="8" aria-label="Digit 2" class="h-12 text-center rounded-sm border border-primary bg-background font-headline text-headline-card text-on-surface focus:border-primary focus:ring-0 tabular-nums">
+          <input type="text" maxlength="1" value="2" aria-label="Digit 3" class="h-12 text-center rounded-sm border border-primary bg-background font-headline text-headline-card text-on-surface focus:border-primary focus:ring-0 tabular-nums">
+          <input type="text" maxlength="1" value="9" aria-label="Digit 4" class="h-12 text-center rounded-sm border border-primary bg-background font-headline text-headline-card text-on-surface focus:border-primary focus:ring-0 tabular-nums">
+          <input type="text" maxlength="1" value="1" aria-label="Digit 5" class="h-12 text-center rounded-sm border border-border-subtle bg-background font-headline text-headline-card text-on-surface focus:border-primary focus:ring-0 tabular-nums">
+          <input type="text" maxlength="1" value="6" aria-label="Digit 6" class="h-12 text-center rounded-sm border border-border-subtle bg-background font-headline text-headline-card text-on-surface focus:border-primary focus:ring-0 tabular-nums">
+        </div>
+
+        <div class="flex items-center justify-between text-body-sm font-body text-text-secondary">
+          <span>Code expires in <strong class="text-on-surface tabular-nums">01:42</strong></span>
+          <button type="button" class="text-primary font-semibold hover:underline">Resend SMS Code</button>
+        </div>
+
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full h-11 rounded-pill bg-primary text-on-primary font-label text-label-lg hover:bg-primary-deep transition-colors inline-flex items-center justify-center gap-sm">
+          <span>Verify &amp; Open Workspace</span>
+          <i data-lucide="arrow-right" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i>
+        </button>
+      </form>
+
+      <div class="pt-md border-t border-border-subtle flex items-center justify-between text-body-sm font-body text-text-secondary">
+        <span>Wrong phone number?</span>
+        <a href="../registration/Registration.html" class="text-primary font-semibold hover:underline">Update Number</a>
+      </div>
+    </section>
+  </main>
+
+
+
+</body></html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KAIROS — Agricultural Intelligence Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#285C35',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#1E4628',
+        'on-primary-deep': '#FFFFFF',
+        'leaf-green': '#4F9D45',
+        'on-leaf-green': '#0F2612',
+        'harvest-green': '#78B947',
+        'on-harvest-green': '#13260B',
+        'secondary': '#F5C542',
+        'on-secondary': '#243B2A',
+        'harvest-orange': '#E99A35',
+        'on-harvest-orange': '#243B2A',
+        'sky-blue': '#76BCE5',
+        'on-sky-blue': '#142B3B',
+        'earth-brown': '#C9794B',
+        'on-earth-brown': '#1F120A',
+        'soft-gold': '#FFF7DD',
+        'on-soft-gold': '#243B2A',
+        'background': '#FFFDF5',
+        'on-background': '#243B2A',
+        'surface': '#FFFFFF',
+        'on-surface': '#243B2A',
+        'soft-green': '#F0F7E9',
+        'on-soft-green': '#243B2A',
+        'muted-surface': '#F4F6EE',
+        'on-muted-surface': '#243B2A',
+        'text-secondary': '#536153',
+        'text-muted': '#849084',
+        'border-subtle': '#E2EAE0',
+        'success': '#285C35',
+        'on-success': '#FFFFFF',
+        'warning': '#E99A35',
+        'on-warning': '#243B2A',
+        'danger': '#C9794B',
+        'on-danger': '#1F120A',
+        'info': '#76BCE5',
+        'on-info': '#142B3B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'lg': '14px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'card': '24px',
+        'lg': '32px',
+        'xl': '48px',
+        'section-mobile': '56px',
+        'page-desktop': '64px',
+        'section-desktop': '88px',
+      },
+      fontFamily: {
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-hero': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'headline-hero-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.7px', fontWeight: '800' }],
+        'headline-page': ['34px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-page-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-section': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-card': ['18px', { lineHeight: '25px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'interactive': '150ms',
+        'panel-enter': '280ms',
+        'scroll-reveal': '550ms',
+        'chart-draw': '900ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'panel-enter': '0ms',
+        'scroll-reveal': '0ms',
+        'chart-draw': '0ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'scroll-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'chart-draw': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    @keyframes kairosFadeUp {
+      from { opacity: 0.99; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes kairosHeroDepth {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+      100% { transform: scale(1); }
+    }
+    @keyframes kairosTickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes kairosDrawLine {
+      from { stroke-dashoffset: 700; }
+      to { stroke-dashoffset: 0; }
+    }
+    .hero-enter-1 { animation: kairosFadeUp 520ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .hero-enter-2 { animation: kairosFadeUp 520ms 90ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .hero-enter-3 { animation: kairosFadeUp 520ms 180ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .hero-img-depth { animation: kairosHeroDepth 18s ease-in-out infinite; }
+    .ticker-track { display: flex; width: max-content; animation: kairosTickerScroll 34s linear infinite; }
+    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+    .chart-line-anim { stroke-dasharray: 700; stroke-dashoffset: 700; animation: kairosDrawLine 950ms 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .reveal-section { opacity: 1; transform: translateY(0); }
+    .reveal-section.is-visible { animation: kairosFadeUp 550ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .liquid-glass-island {
+      background: linear-gradient(135deg, rgba(255, 253, 245, 0.78) 0%, rgba(240, 247, 233, 0.64) 50%, rgba(255, 247, 221, 0.72) 100%);
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow:
+        0 12px 32px rgba(24, 59, 42, 0.12),
+        0 2px 8px rgba(24, 59, 42, 0.06),
+        inset 0 1px 1px rgba(255, 255, 255, 0.92),
+        inset 0 -1px 1px rgba(40, 92, 53, 0.08);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-enter-1, .hero-enter-2, .hero-enter-3, .hero-img-depth, .ticker-track, .chart-line-anim, .reveal-section.is-visible { animation: none !important; stroke-dashoffset: 0 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Floating Dynamic Island Liquid-Glass Navigation -->
+  <header class="sticky top-4 z-30 px-md md:px-lg pointer-events-none -mb-[68px]">
+    <div class="pointer-events-auto max-w-[1140px] mx-auto px-md md:px-lg h-[68px] rounded-pill liquid-glass-island flex items-center justify-between gap-md">
+      <a href="#home" class="inline-flex items-center gap-sm text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-pill px-xs py-xs">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="6" fill="#285C35"></rect>
+          <path d="M8.5 19.5C8.5 13.5 12.5 9.5 19.5 8.5C18.5 15.5 14.5 19.5 8.5 19.5Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M8.5 19.5L14 14" stroke="#F5C542" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+        <span data-design-text-token="headline-card" class="font-headline text-headline-card text-primary tracking-tight">KAIROS</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-xs">
+        <a href="#home" data-design-text-token="label-lg" class="font-label text-label-lg text-primary px-md py-xs rounded-pill bg-surface/80 transition-colors duration-interactive">Home</a>
+        <a href="#features" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary hover:bg-surface/60 px-md py-xs rounded-pill transition-colors duration-interactive">Features</a>
+        <a href="#market-insights" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary hover:bg-surface/60 px-md py-xs rounded-pill transition-colors duration-interactive">Market Insights</a>
+        <a href="#about" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary hover:bg-surface/60 px-md py-xs rounded-pill transition-colors duration-interactive">About</a>
+        <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary hover:bg-surface/60 px-md py-xs rounded-pill transition-colors duration-interactive">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-xs">
+        <a href="../farmer-dashboard/FarmerDashboard.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center h-10 px-md rounded-pill text-primary font-label text-label-lg hover:bg-surface/70 active:scale-[0.98] transition-[transform,background-color] duration-interactive ease-interactive">
+          <span data-design-text-token="label-lg">Login</span>
+        </a>
+        <a href="#get-started" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center h-10 px-lg rounded-pill bg-primary text-on-primary font-label text-label-lg hover:bg-primary-deep active:scale-[0.98] transition-[transform,background-color] duration-interactive ease-interactive">
+          <span data-design-text-token="label-lg">Get Started</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section with Full-Section Agricultural Photographic Background -->
+    <section id="home" class="relative overflow-hidden border-b border-border-subtle" style="background-image: linear-gradient(115deg, rgba(255, 253, 245, 0.92) 0%, rgba(240, 247, 233, 0.85) 55%, rgba(255, 247, 221, 0.72) 100%), url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrChPYvwybYPJ7cj42Z84HFVQmelLGMbrL6Hms3RsmWyVqfOEpu8ZJ_mQOqGVkmcqFnf0KYrSQTbPKcCEwQMM4MRpGKXPFGBI0SBmaubaUJAZFfuS9UE1H0hwp1Xtp2_Hj4E1RWDL4NWPMnCNyi_aXM9fZ_uNDZoAJ_rthSuJE-NUCMFiMnPl8Ux46269n7d6umnaIh_p4vf7uPt6eJycOi1OhWYtoACu1jLNBidLD7QcnvjJOUjaGQEbqg&#39;); background-size: cover; background-position: center;">
+      <!-- Subtle botanical leaf watermark -->
+      <svg aria-hidden="true" class="pointer-events-none absolute -top-12 -right-12 w-[420px] h-[420px] text-leaf-green opacity-[0.06]" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M165 25C105 30 55 75 40 145C95 140 150 95 165 25ZM40 145L110 80"></path>
+      </svg>
+      <div class="relative max-w-[1280px] mx-auto px-md md:px-lg lg:px-page-desktop pt-[112px] pb-section-mobile lg:pt-[132px] lg:pb-section-desktop">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+          <div class="lg:col-span-5 flex flex-col gap-lg">
+            <div class="flex flex-col gap-md">
+              <span data-design-text-token="label-sm" class="hero-enter-1 font-label text-label-sm uppercase text-primary inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-surface border border-border-subtle w-fit">
+                <i data-lucide="sprout" class="w-3.5 h-3.5 text-leaf-green" stroke-width="1.8" aria-hidden="true"></i>
+                Smarter decisions. Better harvests.
+              </span>
+              <h1 data-design-text-token="headline-hero" class="hero-enter-2 font-headline text-headline-hero-mobile lg:text-headline-hero text-on-background text-balance">
+                Grow <em class="italic font-semibold text-primary">smarter.</em><br>Sell at the <em class="italic font-semibold text-primary underline decoration-secondary decoration-4 underline-offset-4">right moment.</em>
+              </h1>
+              <p data-design-text-token="body-md" class="hero-enter-2 font-body text-body-md text-text-secondary max-w-prose text-pretty">
+                Make informed agricultural decisions with intelligent market insights, crop price forecasts, and direct access to verified buyers.
+              </p>
+            </div>
+            <div class="hero-enter-3 flex flex-wrap items-center gap-md">
+              <a href="../buyer-dashboard/BuyerDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm h-12 px-lg rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-deep active:scale-[0.98] transition-[transform,background-color] duration-interactive ease-interactive">
+                <span data-design-text-token="label-lg">Explore Marketplace</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i>
+              </a>
+              <a href="#how-it-works" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center h-12 px-lg rounded bg-surface text-on-surface border border-border-subtle font-label text-label-lg hover:bg-soft-gold active:scale-[0.98] transition-[transform,background-color] duration-interactive ease-interactive">
+                <span data-design-text-token="label-lg">Get Started</span>
+              </a>
+            </div>
+            <!-- Farmer & Community Trust Panel -->
+            <div class="hero-enter-3 pt-sm flex flex-wrap items-center gap-md">
+              <div class="inline-flex items-center gap-sm px-md py-sm rounded-lg bg-surface border border-border-subtle">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-pill bg-soft-green text-primary font-label text-label-sm">12K+</span>
+                <div>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Farmers &amp; FPOs</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">100% KYC-verified buyers</p>
+                </div>
+              </div>
+              <div class="inline-flex items-center gap-xs text-primary">
+                <i data-lucide="shield-check" class="w-4 h-4 text-leaf-green" stroke-width="1.8" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-background">24 Mandis Tracked</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 relative hero-enter-2">
+            <div class="relative rounded-lg overflow-hidden border border-border-subtle bg-soft-green h-[400px] lg:h-[480px] group">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrARbhZn-Gs0eLE8ev2fc8_hT2S9E9t9Ucewjb99iuPc8vV_PWRNTKiXYOJRdkNyrIBFiDJmmRe1bZbFUAsLFcdKapJyvA05tuY_1NDqEncGyg1gZxzcHZk2Crjzkq6Usn42WhgnK32ZaKepZKNgJwOVkQYLwAE0zZddulIJ6zYIZOkVYGCdfGZZrCub9KWKdyx1zzzlZgyWBaL8CSybjare0lVP5-sIDVzaw6bQO4U8ezV2s_UL6xioAdwh-QsOTPE" alt="Indian farmer in a green agricultural field reviewing crop prices on a smartphone" class="hero-img-depth w-full h-full object-cover transition-transform duration-scroll-reveal group-hover:scale-[1.03]">
+              <div class="absolute top-md left-md inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-surface border border-border-subtle">
+                <span class="w-2 h-2 rounded-pill bg-leaf-green"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Live Mandi Intelligence</span>
+              </div>
+            </div>
+            <!-- Compact Market-Price Insight Overlay Panel -->
+            <div class="mt-md lg:mt-0 lg:absolute lg:bottom-lg lg:left-lg lg:right-lg bg-surface border border-border-subtle rounded-lg p-md flex flex-wrap items-center justify-between gap-md" style="box-shadow: 0 12px 28px rgba(40, 92, 53, 0.14);">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-text-secondary">Thanjavur Mandi</span>
+                  <span data-design-text-token="label-sm" class="px-sm py-xs rounded-pill bg-secondary text-on-secondary font-label text-label-sm">Optimal Sell Window</span>
+                </div>
+                <p data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Sona Masoori Paddy — Grade A</p>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="headline-section" class="font-headline text-headline-section text-primary tabular-nums">₹3,120 / qtl</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums">+4.8%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agricultural Partner & Ecosystem Trust Strip -->
+    <section aria-label="Agricultural Partners" class="bg-soft-gold border-b border-border-subtle">
+      <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-page-desktop py-md flex flex-wrap items-center justify-between gap-md">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-text-secondary">Trusted across India&#39;s agricultural network</span>
+        <div class="flex flex-wrap items-center gap-lg">
+          <span class="font-headline font-semibold text-label-lg text-primary">Cauvery Delta FPO</span>
+          <span class="font-headline font-semibold text-label-lg text-primary">Malwa Agro Collective</span>
+          <span class="font-headline font-semibold text-label-lg text-primary">Deccan Grain Mills</span>
+          <span class="font-headline font-semibold text-label-lg text-primary">Kaveri Spice Exports</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Market Ticker -->
+    <section aria-label="Market at a glance" class="bg-surface border-y border-border-subtle">
+      <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-page-desktop py-lg flex flex-col gap-md">
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Market at a glance</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Illustrative demo data • Updated 09 Dec 2026</span>
+        </div>
+        <div class="ticker-wrap overflow-hidden">
+          <div class="ticker-track gap-md">
+            <div class="flex items-center gap-md shrink-0">
+              <div class="w-[260px] bg-background border border-border-subtle rounded p-md flex items-center justify-between gap-sm">
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Wheat</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Sehore, MP</p>
+                </div>
+                <div class="text-right">
+                  <p data-design-text-token="label-lg" class="font-headline font-bold text-label-lg text-on-surface tabular-nums">₹2,480 / qtl</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-success tabular-nums">+3.1%</p>
+                </div>
+              </div>
+              <div class="w-[260px] bg-background border border-border-subtle rounded p-md flex items-center justify-between gap-sm">
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Rice (Basmati)</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Karnal, HR</p>
+                </div>
+                <div class="text-right">
+                  <p data-design-text-token="label-lg" class="font-headline font-bold text-label-lg text-on-surface tabular-nums">₹3,890 / qtl</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-success tabular-nums">+4.8%</p>
+                </div>
+              </div>
+              <div class="w-[260px] bg-background border border-border-subtle rounded p-md flex items-center justify-between gap-sm">
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Cotton</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Rajkot, GJ</p>
+                </div>
+                <div class="text-right">
+                  <p data-design-text-token="label-lg" class="font-headline font-bold text-label-lg text-on-surface tabular-nums">₹7,140 / qtl</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums">-0.6%</p>
+                </div>
+              </div>
+              <div class="w-[260px] bg-background border border-border-subtle rounded p-md flex items-center justify-between gap-sm">
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Soybean</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Indore, MP</p>
+                </div>
+                <div class="text-right">
+                  <p data-design-text-token="label-lg" class="font-headline font-bold text-label-lg text-on-surface tabular-nums">₹4,620 / qtl</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-success tabular-nums">+2.4%</p>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-md shrink-0 pl-md" aria-hidden="true">
+              <div class="w-[260px] bg-background border border-border-subtle rounded p-md flex items-center justify-between gap-sm">
+                <div>
+                  <p class="font-label text-label-lg text-on-surface">Wheat</p>
+                  <p class="font-body text-body-sm text-text-secondary">Sehore, MP</p>
+                </div>
+                <div class="text-right">
+                  <p class="font-headline font-bold text-label-lg text-on-surface tabular-nums">₹2,480 / qtl</p>
+                  <p class="font-body text-body-sm text-success tabular-nums">+3.1%</p>
+                </div>
+              </div>
+              <div class="w-[260px] bg-background border border-border-subtle rounded p-md flex items-center justify-between gap-sm">
+                <div>
+                  <p class="font-label text-label-lg text-on-surface">Rice (Basmati)</p>
+                  <p class="font-body text-body-sm text-text-secondary">Karnal, HR</p>
+                </div>
+                <div class="text-right">
+                  <p class="font-headline font-bold text-label-lg text-on-surface tabular-nums">₹3,890 / qtl</p>
+                  <p class="font-body text-body-sm text-success tabular-nums">+4.8%</p>
+                </div>
+              </div>
+              <div class="w-[260px] bg-background border border-border-subtle rounded p-md flex items-center justify-between gap-sm">
+                <div>
+                  <p class="font-label text-label-lg text-on-surface">Cotton</p>
+                  <p class="font-body text-body-sm text-text-secondary">Rajkot, GJ</p>
+                </div>
+                <div class="text-right">
+                  <p class="font-headline font-bold text-label-lg text-on-surface tabular-nums">₹7,140 / qtl</p>
+                  <p class="font-body text-body-sm text-text-secondary tabular-nums">-0.6%</p>
+                </div>
+              </div>
+              <div class="w-[260px] bg-background border border-border-subtle rounded p-md flex items-center justify-between gap-sm">
+                <div>
+                  <p class="font-label text-label-lg text-on-surface">Soybean</p>
+                  <p class="font-body text-body-sm text-text-secondary">Indore, MP</p>
+                </div>
+                <div class="text-right">
+                  <p class="font-headline font-bold text-label-lg text-on-surface tabular-nums">₹4,620 / qtl</p>
+                  <p class="font-body text-body-sm text-success tabular-nums">+2.4%</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section (Editorial Layout with Layered Photography) -->
+    <section id="features" class="reveal-section border-b border-border-subtle" style="background-image: linear-gradient(180deg, rgba(255, 253, 245, 0.91) 0%, rgba(255, 247, 221, 0.86) 100%), url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrBqVVJCHvoFBgJGa9KKCsVxdvTOs_rbR9Dkll1HPbuj8-8LKR9CjoHi9HL07ReoPQl8Het6Bv-LlG2UDJXMgEDWwGj-iE6ofIEmBAofIaPEQpxBSKSWBzW8y3RNlJOur9uePoGErIO8qVx848YeuyGG3yrNPxTi8nuUyR-b3mvDNz5eqTclY4bErU1rCO2hN_RaLwQeKb0KLVqc27KZo1v-QPQglXNj4SrKGTzhRrq9FHE3O9s3bta7Y8bcYg&#39;); background-size: cover; background-position: center;">
+      <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-page-desktop py-section-mobile lg:py-section-desktop">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-lg">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">About KAIROS</span>
+            <h2 data-design-text-token="headline-page" class="font-headline text-headline-page-mobile lg:text-headline-page text-on-background text-balance">
+              Everything you need to make <em class="italic font-semibold text-primary">better selling decisions</em>
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+              Built for clarity in the field and precision at the trading desk. Compare regional mandis, forecast price windows, and close transparent deals.
+            </p>
+            <div class="relative rounded-lg overflow-hidden border border-border-subtle bg-surface group">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrXuMLdX9vJHddWvqcrd3mFbOMsijm0NBTxUG79Qi-meN1SJgUnO0JopW7P9utBvO2SyS0yWL7H6qWyAoPvTk4_PjF0nt4ANyzQcVjZxpgspqs5Tvcr56_Jah5OpmMHr56OHNv7wH_VtPKu7Fnf0eu36RdwAaAyBXa_ccUJpT06Lkpl5o7uSnFB7gcqiyFns9W_TPkCUrzo7PHrA48s2AwoxXVOv2pqxqgMvUwaNS2P917ntMuaZ9qBJi4_4KVdaRdovSe" alt="Organized Indian wholesale agricultural produce market with grain sacks" class="w-full h-[280px] object-cover transition-transform duration-scroll-reveal group-hover:scale-[1.03]">
+              <div class="p-md bg-surface border-t border-border-subtle flex items-center justify-between gap-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Direct Farm-Gate &amp; Mandi Trade</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Zero hidden fees</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-lg">
+            <div class="bg-surface border border-border-subtle border-t-4 border-t-leaf-green rounded-lg p-card flex flex-col gap-sm hover:border-leaf-green hover:-translate-y-0.5 transition-[transform,border-color] duration-interactive ease-interactive">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-soft-green text-primary">
+                <i data-lucide="bar-chart-3" class="w-5 h-5" stroke-width="1.8" aria-hidden="true"></i>
+              </span>
+              <h3 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Market Intelligence</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">Understand crop prices across different markets.</p>
+            </div>
+
+            <div class="bg-surface border border-border-subtle border-t-4 border-t-harvest-orange rounded-lg p-card flex flex-col gap-sm hover:border-harvest-orange hover:-translate-y-0.5 transition-[transform,border-color] duration-interactive ease-interactive">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-soft-gold text-on-soft-gold">
+                <i data-lucide="trending-up" class="w-5 h-5" stroke-width="1.8" aria-hidden="true"></i>
+              </span>
+              <h3 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Price Forecasting</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">Explore expected price trends and potential selling windows.</p>
+            </div>
+
+            <div class="bg-surface border border-border-subtle border-t-4 border-t-sky-blue rounded-lg p-card flex flex-col gap-sm hover:border-sky-blue hover:-translate-y-0.5 transition-[transform,border-color] duration-interactive ease-interactive">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-info text-on-info">
+                <i data-lucide="shield-check" class="w-5 h-5" stroke-width="1.8" aria-hidden="true"></i>
+              </span>
+              <h3 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Verified Buyers</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">Connect with trusted buyers and agricultural businesses.</p>
+            </div>
+
+            <div class="bg-surface border border-border-subtle border-t-4 border-t-primary rounded-lg p-card flex flex-col gap-sm hover:border-leaf-green hover:-translate-y-0.5 transition-[transform,border-color] duration-interactive ease-interactive">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-soft-green text-primary">
+                <i data-lucide="handshake" class="w-5 h-5" stroke-width="1.8" aria-hidden="true"></i>
+              </span>
+              <h3 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Direct Marketplace</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">List crops, discover opportunities, and negotiate transparently.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="reveal-section relative overflow-hidden border-b border-border-subtle" style="background-image: linear-gradient(180deg, rgba(240, 247, 233, 0.90) 0%, rgba(240, 247, 233, 0.86) 100%), url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrARbhZn-Gs0eLE8ev2fc8_hT2S9E9t9Ucewjb99iuPc8vV_PWRNTKiXYOJRdkNyrIBFiDJmmRe1bZbFUAsLFcdKapJyvA05tuY_1NDqEncGyg1gZxzcHZk2Crjzkq6Usn42WhgnK32ZaKepZKNgJwOVkQYLwAE0zZddulIJ6zYIZOkVYGCdfGZZrCub9KWKdyx1zzzlZgyWBaL8CSybjare0lVP5-sIDVzaw6bQO4U8ezV2s_UL6xioAdwh-QsOTPE&#39;); background-size: cover; background-position: center;">
+      <svg aria-hidden="true" class="pointer-events-none absolute -bottom-12 -left-12 w-[320px] h-[320px] text-primary opacity-[0.05]" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M165 25C105 30 55 75 40 145C95 140 150 95 165 25Z"></path>
+      </svg>
+      <div class="relative max-w-[1280px] mx-auto px-md md:px-lg lg:px-page-desktop py-section-mobile lg:py-section-desktop flex flex-col gap-xl">
+        <div class="flex flex-col gap-sm max-w-2xl">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">How KAIROS Works</span>
+          <h2 data-design-text-token="headline-page" class="font-headline text-headline-page-mobile lg:text-headline-page text-on-surface text-balance">
+            From <em class="italic font-semibold text-primary">harvest</em> to the right market
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+            Four clear steps designed for farmers and FPOs to sell with confidence.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+          <div class="bg-surface border border-border-subtle border-t-4 border-t-primary rounded-lg p-card flex flex-col gap-md hover:border-leaf-green transition-colors duration-interactive">
+            <span data-design-text-token="label-sm" class="inline-flex items-center justify-center w-8 h-8 rounded-pill bg-primary text-on-primary font-label text-label-sm tabular-nums">1</span>
+            <h3 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Add your crop details</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Enter variety, quantity in quintals, harvest date, and moisture grade.</p>
+          </div>
+          <div class="bg-surface border border-border-subtle border-t-4 border-t-secondary rounded-lg p-card flex flex-col gap-md hover:border-harvest-orange transition-colors duration-interactive">
+            <span data-design-text-token="label-sm" class="inline-flex items-center justify-center w-8 h-8 rounded-pill bg-secondary text-on-secondary font-label text-label-sm tabular-nums">2</span>
+            <h3 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Explore market intelligence</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Compare nearby mandi rates and 14-day price forecasts before setting your ask.</p>
+          </div>
+          <div class="bg-surface border border-border-subtle border-t-4 border-t-sky-blue rounded-lg p-card flex flex-col gap-md hover:border-sky-blue transition-colors duration-interactive">
+            <span data-design-text-token="label-sm" class="inline-flex items-center justify-center w-8 h-8 rounded-pill bg-info text-on-info font-label text-label-sm tabular-nums">3</span>
+            <h3 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Discover suitable buyers</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Receive offers from KYC-verified wholesalers, millers, and retail chains.</p>
+          </div>
+          <div class="bg-surface border border-border-subtle border-t-4 border-t-leaf-green rounded-lg p-card flex flex-col gap-md hover:border-leaf-green transition-colors duration-interactive">
+            <span data-design-text-token="label-sm" class="inline-flex items-center justify-center w-8 h-8 rounded-pill bg-primary text-on-primary font-label text-label-sm tabular-nums">4</span>
+            <h3 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Negotiate and complete transactions</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Agree on terms, schedule farm-gate pickup, and receive transparent digital settlement.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Market Insights Preview -->
+    <section id="market-insights" class="reveal-section" style="background-image: linear-gradient(135deg, rgba(255, 253, 245, 0.92) 0%, rgba(255, 247, 221, 0.87) 100%), url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrCpjQb0PlYfvGoxBubypMICWHWDeZP_i6KOStVEiUjxqtVuyu_Zyl1q3Ebz-6QB1xOIBbgj3O54l0jVbfyUyVh-kC0F2jwINn8oF8TZD2joUjH54WVLBnp_1-nKY-TWgLTYo6frmLmyvQ9yQQkYaO6UJlQLy4zSrYcMuSCZ91cagHg8IVEDmqM0OVihNnUGYzxeg4mChqw-OkIynIWnJoj4j6MWKqhPXLVmYPIsTYPTwR9CsM0yrHWSEiRjtGuCzg&#39;); background-size: cover; background-position: center;">
+      <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-page-desktop py-section-mobile lg:py-section-desktop flex flex-col gap-xl">
+        <div class="flex flex-wrap items-end justify-between gap-md">
+          <div class="flex flex-col gap-sm max-w-xl">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">Crop Price Forecasting</span>
+            <h2 data-design-text-token="headline-page" class="font-headline text-headline-page-mobile lg:text-headline-page text-on-background">
+              Market <em class="italic font-semibold text-primary">insights</em> preview
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+              Track mandi price movements and projected selling windows across key commodities. (Illustrative demo data)
+            </p>
+          </div>
+          <a href="../farmer-dashboard/FarmerDashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center h-11 px-lg rounded bg-surface text-on-surface border border-border-subtle font-label text-label-lg hover:bg-soft-green active:scale-[0.98] transition-[transform,background-color] duration-interactive ease-interactive">
+            <span data-design-text-token="label-lg">Open Farmer Workspace</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+          <div class="lg:col-span-7 bg-surface border border-border-subtle rounded-lg p-card flex flex-col justify-between gap-md">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <div>
+                <h3 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Wheat Price Trend &amp; 14-Day Forecast</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Sehore Mandi • ₹ / Quintal (Illustrative demo data)</p>
+              </div>
+              <span data-design-text-token="label-sm" class="px-sm py-xs rounded-pill bg-secondary text-on-secondary font-label text-label-sm">Projected Peak: ₹2,610</span>
+            </div>
+            <!-- Clean SVG Line Chart with Gradient Fill -->
+            <div class="w-full pt-sm">
+              <svg viewBox="0 0 600 180" class="w-full h-[180px]" role="img" aria-label="Wheat price trend and forecast chart">
+                <defs>
+                  <linearGradient id="landingChartGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#78B947" stop-opacity="0.22"></stop>
+                    <stop offset="100%" stop-color="#78B947" stop-opacity="0"></stop>
+                  </linearGradient>
+                </defs>
+                <line x1="40" y1="20" x2="580" y2="20" stroke="#E2EAE0" stroke-dasharray="3 3"></line>
+                <line x1="40" y1="70" x2="580" y2="70" stroke="#E2EAE0" stroke-dasharray="3 3"></line>
+                <line x1="40" y1="120" x2="580" y2="120" stroke="#E2EAE0" stroke-dasharray="3 3"></line>
+                <text x="0" y="24" fill="#536153" font-size="11" font-family="DM Sans, sans-serif">₹2,650</text>
+                <text x="0" y="74" fill="#536153" font-size="11" font-family="DM Sans, sans-serif">₹2,500</text>
+                <text x="0" y="124" fill="#536153" font-size="11" font-family="DM Sans, sans-serif">₹2,350</text>
+                <polygon fill="url(#landingChartGrad)" points="48,112 120,104 192,98 264,88 336,76 336,120 48,120"></polygon>
+                <!-- Historical solid line -->
+                <polyline class="chart-line-anim" fill="none" stroke="#285C35" stroke-width="2.5" points="48,112 120,104 192,98 264,88 336,76"></polyline>
+                <!-- Forecast dashed line -->
+                <polyline class="chart-line-anim" fill="none" stroke="#E99A35" stroke-width="2.5" stroke-dasharray="6 4" points="336,76 410,58 484,42 560,34"></polyline>
+                <circle cx="336" cy="76" r="4.5" fill="#285C35"></circle>
+                <circle cx="560" cy="34" r="4.5" fill="#E99A35"></circle>
+                <text x="48" y="155" fill="#536153" font-size="11" font-family="DM Sans, sans-serif">25 Nov</text>
+                <text x="192" y="155" fill="#536153" font-size="11" font-family="DM Sans, sans-serif">02 Dec</text>
+                <text x="320" y="155" fill="#243B2A" font-size="11" font-weight="600" font-family="DM Sans, sans-serif">Today</text>
+                <text x="470" y="155" fill="#536153" font-size="11" font-family="DM Sans, sans-serif">16 Dec</text>
+                <text x="535" y="155" fill="#536153" font-size="11" font-family="DM Sans, sans-serif">23 Dec</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-surface border border-border-subtle rounded-lg p-card flex flex-col justify-between gap-md">
+            <div>
+              <h3 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Role-Based Workspaces</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-xs">Tailored dashboards for every participant in the agricultural supply chain.</p>
+            </div>
+            <div class="flex flex-col gap-sm">
+              <a href="../farmer-dashboard/FarmerDashboard.html" class="p-md rounded bg-soft-green border border-border-subtle hover:border-leaf-green transition-colors duration-interactive flex items-center justify-between gap-sm">
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Farmer Workspace</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Crop listings, mandi forecasts &amp; buyer offers</p>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-primary" stroke-width="1.8" aria-hidden="true"></i>
+              </a>
+              <a href="../buyer-dashboard/BuyerDashboard.html" class="p-md rounded bg-soft-gold border border-border-subtle hover:border-harvest-orange transition-colors duration-interactive flex items-center justify-between gap-sm">
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Buyer Workspace</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Discover graded produce, negotiate &amp; track orders</p>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-primary" stroke-width="1.8" aria-hidden="true"></i>
+              </a>
+              <a href="../admin-dashboard/AdminDashboard.html" class="p-md rounded bg-background border border-border-subtle hover:border-leaf-green transition-colors duration-interactive flex items-center justify-between gap-sm">
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Admin Overview</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">KYC verifications, transactions &amp; platform governance</p>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-primary" stroke-width="1.8" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust, Benefits & FAQ -->
+    <section id="about" class="reveal-section border-t border-border-subtle" style="background-image: linear-gradient(180deg, rgba(240, 247, 233, 0.91) 0%, rgba(240, 247, 233, 0.87) 100%), url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrDrXuMLdX9vJHddWvqcrd3mFbOMsijm0NBTxUG79Qi-meN1SJgUnO0JopW7P9utBvO2SyS0yWL7H6qWyAoPvTk4_PjF0nt4ANyzQcVjZxpgspqs5Tvcr56_Jah5OpmMHr56OHNv7wH_VtPKu7Fnf0eu36RdwAaAyBXa_ccUJpT06Lkpl5o7uSnFB7gcqiyFns9W_TPkCUrzo7PHrA48s2AwoxXVOv2pqxqgMvUwaNS2P917ntMuaZ9qBJi4_4KVdaRdovSe&#39;); background-size: cover; background-position: center;">
+      <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-page-desktop py-section-mobile lg:py-section-desktop grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+        <div class="lg:col-span-5 flex flex-col gap-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">Trust &amp; Verification</span>
+          <h2 data-design-text-token="headline-section" class="font-headline text-headline-section text-on-surface">
+            Built for <em class="italic font-semibold text-primary">transparent</em> agricultural trade
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+            Every buyer undergoes GST and trade-license verification, while farmers can list produce directly or through regional FPOs with clear quality grading.
+          </p>
+          <div class="grid grid-cols-2 gap-sm pt-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrChPYvwybYPJ7cj42Z84HFVQmelLGMbrL6Hms3RsmWyVqfOEpu8ZJ_mQOqGVkmcqFnf0KYrSQTbPKcCEwQMM4MRpGKXPFGBI0SBmaubaUJAZFfuS9UE1H0hwp1Xtp2_Hj4E1RWDL4NWPMnCNyi_aXM9fZ_uNDZoAJ_rthSuJE-NUCMFiMnPl8Ux46269n7d6umnaIh_p4vf7uPt6eJycOi1OhWYtoACu1jLNBidLD7QcnvjJOUjaGQEbqg" alt="Lush green paddy crop" class="w-full h-[110px] rounded object-cover border border-border-subtle">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCpjQb0PlYfvGoxBubypMICWHWDeZP_i6KOStVEiUjxqtVuyu_Zyl1q3Ebz-6QB1xOIBbgj3O54l0jVbfyUyVh-kC0F2jwINn8oF8TZD2joUjH54WVLBnp_1-nKY-TWgLTYo6frmLmyvQ9yQQkYaO6UJlQLy4zSrYcMuSCZ91cagHg8IVEDmqM0OVihNnUGYzxeg4mChqw-OkIynIWnJoj4j6MWKqhPXLVmYPIsTYPTwR9CsM0yrHWSEiRjtGuCzg" alt="Freshly harvested turmeric produce" class="w-full h-[110px] rounded object-cover border border-border-subtle">
+          </div>
+          <div class="flex flex-col gap-sm pt-sm">
+            <div class="flex items-center gap-sm">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-success" stroke-width="1.8" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">100% KYC-verified wholesale buyers &amp; millers</span>
+            </div>
+            <div class="flex items-center gap-sm">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-success" stroke-width="1.8" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Clear moisture, grade, and weight documentation</span>
+            </div>
+            <div class="flex items-center gap-sm">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-success" stroke-width="1.8" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">FPO-assisted onboarding and voice-ready support</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col gap-md">
+          <h2 data-design-text-token="headline-section" class="font-headline text-headline-section text-on-surface">Frequently asked questions</h2>
+          <div class="divide-y divide-border-subtle border border-border-subtle rounded-lg bg-surface">
+            <details class="p-card group" open>
+              <summary class="font-headline text-headline-card text-on-surface cursor-pointer list-none flex items-center justify-between gap-sm">
+                <span data-design-text-token="headline-card">How does KAIROS help farmers decide when to sell?</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-text-secondary transition-transform duration-interactive group-open:rotate-180" stroke-width="1.8" aria-hidden="true"></i>
+              </summary>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary mt-sm">
+                KAIROS compares live prices across nearby mandis and provides 14-day price trend forecasts so farmers can spot optimal selling windows rather than selling immediately at distress rates.
+              </p>
+            </details>
+            <details class="p-card group">
+              <summary class="font-headline text-headline-card text-on-surface cursor-pointer list-none flex items-center justify-between gap-sm">
+                <span data-design-text-token="headline-card">How are buyers verified on the platform?</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-text-secondary transition-transform duration-interactive group-open:rotate-180" stroke-width="1.8" aria-hidden="true"></i>
+              </summary>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary mt-sm">
+                All agricultural buyers, wholesalers, and retailers submit business registration, GST, and mandi license documents reviewed by the KAIROS verification team before they can bid or negotiate.
+              </p>
+            </details>
+            <details class="p-card group">
+              <summary class="font-headline text-headline-card text-on-surface cursor-pointer list-none flex items-center justify-between gap-sm">
+                <span data-design-text-token="headline-card">Can Farmer Producer Organizations (FPOs) manage listings?</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-text-secondary transition-transform duration-interactive group-open:rotate-180" stroke-width="1.8" aria-hidden="true"></i>
+              </summary>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary mt-sm">
+                Yes. FPOs can aggregate harvest lots from member farmers, publish verified bulk listings, and coordinate logistics directly from the Farmer Workspace.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA with Layered Harvest Photography -->
+    <section id="get-started" class="reveal-section max-w-[1280px] mx-auto px-md md:px-lg lg:px-page-desktop py-section-mobile lg:py-section-desktop">
+      <div class="relative overflow-hidden bg-primary text-on-primary rounded-lg p-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-lg">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqVVJCHvoFBgJGa9KKCsVxdvTOs_rbR9Dkll1HPbuj8-8LKR9CjoHi9HL07ReoPQl8Het6Bv-LlG2UDJXMgEDWwGj-iE6ofIEmBAofIaPEQpxBSKSWBzW8y3RNlJOur9uePoGErIO8qVx848YeuyGG3yrNPxTi8nuUyR-b3mvDNz5eqTclY4bErU1rCO2hN_RaLwQeKb0KLVqc27KZo1v-QPQglXNj4SrKGTzhRrq9FHE3O9s3bta7Y8bcYg" alt aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-20">
+        <div class="relative flex flex-col gap-sm max-w-xl">
+          <h2 data-design-text-token="headline-page" class="font-headline text-headline-page-mobile lg:text-headline-page text-on-primary">
+            Ready to sell at the <em class="italic font-semibold text-secondary">right moment?</em>
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-soft-green">Join farmers and verified buyers across India making data-backed harvest decisions.</p>
+        </div>
+        <div class="relative flex flex-wrap items-center gap-md">
+          <a href="../farmer-dashboard/FarmerDashboard.html" class="inline-flex items-center justify-center h-12 px-lg rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-soft-gold active:scale-[0.98] transition-[transform,background-color] duration-interactive ease-interactive">
+            <span data-design-text-token="label-lg">Enter Farmer Dashboard</span>
+          </a>
+          <a href="../buyer-dashboard/BuyerDashboard.html" class="inline-flex items-center justify-center h-12 px-lg rounded bg-primary-deep text-on-primary border border-leaf-green font-label text-label-lg hover:bg-leaf-green hover:text-on-leaf-green active:scale-[0.98] transition-[transform,background-color,color] duration-interactive ease-interactive">
+            <span data-design-text-token="label-lg">Enter Buyer Dashboard</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-surface border-t border-border-subtle">
+    <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-page-desktop py-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
+      <div class="flex flex-col gap-xs">
+        <span data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">KAIROS</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Grow smarter. Sell at the right moment.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-lg">
+        <a href="#features" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary hover:text-primary transition-colors duration-interactive">Features</a>
+        <a href="#market-insights" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary hover:text-primary transition-colors duration-interactive">Market Insights</a>
+        <a href="../farmer-dashboard/FarmerDashboard.html" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary hover:text-primary transition-colors duration-interactive">Farmer Portal</a>
+        <a href="../buyer-dashboard/BuyerDashboard.html" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary hover:text-primary transition-colors duration-interactive">Buyer Portal</a>
+        <a href="../admin-dashboard/AdminDashboard.html" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary hover:text-primary transition-colors duration-interactive">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sections.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      sections.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
+
+
+
+</body></html>

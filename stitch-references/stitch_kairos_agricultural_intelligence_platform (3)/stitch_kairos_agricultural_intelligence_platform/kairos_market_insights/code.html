@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Insights — KAIROS Agricultural Intelligence Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#285C35',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#1E4628',
+        'on-primary-deep': '#FFFFFF',
+        'leaf-green': '#4F9D45',
+        'on-leaf-green': '#0F2612',
+        'harvest-green': '#78B947',
+        'on-harvest-green': '#13260B',
+        'secondary': '#F5C542',
+        'on-secondary': '#243B2A',
+        'harvest-orange': '#E99A35',
+        'on-harvest-orange': '#243B2A',
+        'sky-blue': '#76BCE5',
+        'on-sky-blue': '#142B3B',
+        'earth-brown': '#C9794B',
+        'on-earth-brown': '#1F120A',
+        'soft-gold': '#FFF7DD',
+        'on-soft-gold': '#243B2A',
+        'background': '#FFFDF5',
+        'on-background': '#243B2A',
+        'surface': '#FFFFFF',
+        'on-surface': '#243B2A',
+        'soft-green': '#F0F7E9',
+        'on-soft-green': '#243B2A',
+        'muted-surface': '#F4F6EE',
+        'on-muted-surface': '#243B2A',
+        'text-secondary': '#536153',
+        'text-muted': '#849084',
+        'border-subtle': '#E2EAE0',
+        'success': '#285C35',
+        'on-success': '#FFFFFF',
+        'warning': '#E99A35',
+        'on-warning': '#243B2A',
+        'danger': '#C9794B',
+        'on-danger': '#1F120A',
+        'info': '#76BCE5',
+        'on-info': '#142B3B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'lg': '14px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'card': '24px',
+        'lg': '32px',
+        'xl': '48px',
+        'section-mobile': '56px',
+        'page-desktop': '64px',
+        'section-desktop': '88px',
+      },
+      fontFamily: {
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-hero': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'headline-hero-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.7px', fontWeight: '800' }],
+        'headline-page': ['34px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-page-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-section': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-card': ['18px', { lineHeight: '25px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'interactive': '150ms',
+        'panel-enter': '280ms',
+        'scroll-reveal': '550ms',
+        'chart-draw': '900ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'panel-enter': '0ms',
+        'scroll-reveal': '0ms',
+        'chart-draw': '0ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'scroll-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'chart-draw': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    .liquid-glass-island {
+      background: linear-gradient(135deg, rgba(255, 253, 245, 0.78) 0%, rgba(240, 247, 233, 0.64) 50%, rgba(255, 247, 221, 0.72) 100%);
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 12px 32px rgba(24, 59, 42, 0.12), 0 2px 8px rgba(24, 59, 42, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.92), inset 0 -1px 1px rgba(40, 92, 53, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Floating Dynamic Island Liquid-Glass Navigation -->
+  <header class="sticky top-4 z-30 px-md md:px-lg pointer-events-none -mb-[68px]">
+    <div class="pointer-events-auto max-w-[1140px] mx-auto px-md md:px-lg h-[68px] rounded-pill liquid-glass-island flex items-center justify-between gap-md">
+      <a href="../landing/LandingPage.html" class="inline-flex items-center gap-sm text-primary rounded-pill px-xs py-xs">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="6" fill="#285C35"></rect>
+          <path d="M8.5 19.5C8.5 13.5 12.5 9.5 19.5 8.5C18.5 15.5 14.5 19.5 8.5 19.5Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M8.5 19.5L14 14" stroke="#F5C542" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+        <span data-design-text-token="headline-card" class="font-headline text-headline-card text-primary tracking-tight">KAIROS</span>
+      </a>
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-xs">
+        <a href="../landing/LandingPage.html" class="font-label text-label-lg text-on-surface hover:text-primary hover:bg-surface/60 px-md py-xs rounded-pill transition-colors duration-interactive">Home</a>
+        <a href="../features/Features.html" class="font-label text-label-lg text-on-surface hover:text-primary hover:bg-surface/60 px-md py-xs rounded-pill transition-colors duration-interactive">Features</a>
+        <a href="MarketInsights.html" class="font-label text-label-lg text-primary px-md py-xs rounded-pill bg-surface/80 transition-colors duration-interactive">Market Insights</a>
+        <a href="../about/About.html" class="font-label text-label-lg text-on-surface hover:text-primary hover:bg-surface/60 px-md py-xs rounded-pill transition-colors duration-interactive">About</a>
+        <a href="../contact-us/ContactUs.html" class="font-label text-label-lg text-on-surface hover:text-primary hover:bg-surface/60 px-md py-xs rounded-pill transition-colors duration-interactive">Contact</a>
+      </nav>
+      <div class="flex items-center gap-xs">
+        <a href="../login/Login.html" class="inline-flex items-center justify-center h-10 px-md rounded-pill text-primary font-label text-label-lg hover:bg-surface/70">Login</a>
+        <a href="../registration/Registration.html" class="inline-flex items-center justify-center h-10 px-lg rounded-pill bg-primary text-on-primary font-label text-label-lg hover:bg-primary-deep">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="border-b border-border-subtle" style="background-image: linear-gradient(120deg, rgba(255, 253, 245, 0.93) 0%, rgba(255, 247, 221, 0.88) 100%), url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrCpjQb0PlYfvGoxBubypMICWHWDeZP_i6KOStVEiUjxqtVuyu_Zyl1q3Ebz-6QB1xOIBbgj3O54l0jVbfyUyVh-kC0F2jwINn8oF8TZD2joUjH54WVLBnp_1-nKY-TWgLTYo6frmLmyvQ9yQQkYaO6UJlQLy4zSrYcMuSCZ91cagHg8IVEDmqM0OVihNnUGYzxeg4mChqw-OkIynIWnJoj4j6MWKqhPXLVmYPIsTYPTwR9CsM0yrHWSEiRjtGuCzg&#39;); background-size: cover; background-position: center;">
+      <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-page-desktop pt-[124px] pb-section-mobile lg:pt-[144px] lg:pb-section-desktop flex flex-col gap-xl">
+        <div class="flex flex-wrap items-end justify-between gap-md">
+          <div class="max-w-2xl flex flex-col gap-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary px-sm py-xs rounded-pill bg-surface border border-border-subtle w-fit">Public Mandi Intelligence • Illustrative Demo Data</span>
+            <h1 data-design-text-token="headline-hero" class="font-headline text-headline-hero-mobile lg:text-headline-hero text-on-background">
+              Live crop <em class="italic font-semibold text-primary underline decoration-secondary decoration-4 underline-offset-4">market insights</em>
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+              Track regional mandi prices, 14-day projections, and optimal selling windows before committing your harvest.
+            </p>
+          </div>
+          <a href="../farmer-dashboard/FarmerDashboard.html" class="inline-flex items-center justify-center h-11 px-lg rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-deep">Open Farmer Workspace</a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+          <div class="lg:col-span-8 bg-surface border border-border-subtle rounded-lg p-card flex flex-col gap-md">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <div>
+                <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Sona Masoori Paddy — 14-Day Forecast</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Thanjavur Mandi • ₹ / Quintal (Illustrative demo data)</p>
+              </div>
+              <span class="px-sm py-xs rounded-pill bg-secondary text-on-secondary font-label text-label-sm">Projected Peak: ₹3,260 / qtl</span>
+            </div>
+            <svg viewBox="0 0 600 190" class="w-full h-[190px]" role="img" aria-label="Paddy forecast chart">
+              <defs>
+                <linearGradient id="miGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#78B947" stop-opacity="0.22"></stop>
+                  <stop offset="100%" stop-color="#78B947" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <line x1="45" y1="25" x2="580" y2="25" stroke="#E2EAE0" stroke-dasharray="3 3"></line>
+              <line x1="45" y1="75" x2="580" y2="75" stroke="#E2EAE0" stroke-dasharray="3 3"></line>
+              <line x1="45" y1="125" x2="580" y2="125" stroke="#E2EAE0" stroke-dasharray="3 3"></line>
+              <text x="0" y="29" fill="#536153" font-size="11" font-family="DM Sans, sans-serif">₹3,300</text>
+              <text x="0" y="79" fill="#536153" font-size="11" font-family="DM Sans, sans-serif">₹3,100</text>
+              <text x="0" y="129" fill="#536153" font-size="11" font-family="DM Sans, sans-serif">₹2,900</text>
+              <polygon fill="url(#miGrad)" points="55,118 135,108 215,96 295,82 355,74 355,125 55,125"></polygon>
+              <polyline fill="none" stroke="#285C35" stroke-width="2.5" points="55,118 135,108 215,96 295,82 355,74"></polyline>
+              <polyline fill="none" stroke="#E99A35" stroke-width="2.5" stroke-dasharray="6 4" points="355,74 430,52 505,36 565,30"></polyline>
+              <circle cx="355" cy="74" r="4.5" fill="#285C35"></circle>
+              <circle cx="565" cy="30" r="4.5" fill="#E99A35"></circle>
+              <text x="55" y="162" fill="#536153" font-size="11" font-family="DM Sans, sans-serif">25 Nov</text>
+              <text x="210" y="162" fill="#536153" font-size="11" font-family="DM Sans, sans-serif">02 Dec</text>
+              <text x="340" y="162" fill="#243B2A" font-size="11" font-weight="600" font-family="DM Sans, sans-serif">Today</text>
+              <text x="490" y="162" fill="#536153" font-size="11" font-family="DM Sans, sans-serif">18 Dec</text>
+            </svg>
+          </div>
+
+          <div class="lg:col-span-4 bg-surface border border-border-subtle rounded-lg p-card flex flex-col justify-between gap-md">
+            <div>
+              <span class="font-label text-label-sm uppercase text-primary">Confidence Indicator</span>
+              <h3 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface mt-xs">88% Forecast Confidence</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-sm">Driven by seasonal arrivals in Cauvery Delta and +12% procurement demand from Coimbatore rice mills.</p>
+            </div>
+            <div class="p-md rounded bg-soft-green border border-border-subtle">
+              <p class="font-label text-label-sm text-primary">Recommended Sell Window</p>
+              <p class="font-headline text-headline-card text-on-surface">14 Dec – 19 Dec 2026</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Regional Mandi Comparison Table -->
+        <div class="bg-surface border border-border-subtle rounded-lg overflow-hidden">
+          <div class="p-card border-b border-border-subtle bg-soft-green flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Regional Mandi Price Comparison</h2>
+            <span class="font-body text-body-sm text-text-secondary">Updated 09 Dec 2026 (Illustrative demo data)</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border-subtle bg-muted-surface">
+                  <th class="py-sm px-md font-label text-label-sm text-text-secondary uppercase">Commodity</th>
+                  <th class="py-sm px-md font-label text-label-sm text-text-secondary uppercase">Mandi</th>
+                  <th class="py-sm px-md font-label text-label-sm text-text-secondary uppercase">Modal Price</th>
+                  <th class="py-sm px-md font-label text-label-sm text-text-secondary uppercase">7-Day Change</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle">
+                <tr>
+                  <td class="py-md px-md font-label text-label-lg text-on-surface">Sona Masoori Paddy</td>
+                  <td class="py-md px-md font-body text-body-sm text-text-secondary">Thanjavur, TN</td>
+                  <td class="py-md px-md font-body text-body-md text-on-surface tabular-nums">₹3,120 / qtl</td>
+                  <td class="py-md px-md font-label text-label-sm text-success tabular-nums">+4.8%</td>
+                </tr>
+                <tr>
+                  <td class="py-md px-md font-label text-label-lg text-on-surface">Sharbati Wheat</td>
+                  <td class="py-md px-md font-body text-body-sm text-text-secondary">Sehore, MP</td>
+                  <td class="py-md px-md font-body text-body-md text-on-surface tabular-nums">₹2,480 / qtl</td>
+                  <td class="py-md px-md font-label text-label-sm text-success tabular-nums">+3.1%</td>
+                </tr>
+                <tr>
+                  <td class="py-md px-md font-label text-label-lg text-on-surface">Erode Turmeric (Finger)</td>
+                  <td class="py-md px-md font-body text-body-sm text-text-secondary">Erode, TN</td>
+                  <td class="py-md px-md font-body text-body-md text-on-surface tabular-nums">₹13,400 / qtl</td>
+                  <td class="py-md px-md font-label text-label-sm text-success tabular-nums">+2.6%</td>
+                </tr>
+                <tr>
+                  <td class="py-md px-md font-label text-label-lg text-on-surface">Soybean JS-335</td>
+                  <td class="py-md px-md font-body text-body-sm text-text-secondary">Indore, MP</td>
+                  <td class="py-md px-md font-body text-body-md text-on-surface tabular-nums">₹4,620 / qtl</td>
+                  <td class="py-md px-md font-label text-label-sm text-success tabular-nums">+2.4%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="bg-surface border-t border-border-subtle">
+    <div class="max-w-[1280px] mx-auto px-md md:px-lg lg:px-page-desktop py-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
+      <div class="flex flex-col gap-xs">
+        <span data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">KAIROS</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Grow smarter. Sell at the right moment.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-lg">
+        <a href="../features/Features.html" class="font-body text-body-sm text-text-secondary hover:text-primary">Features</a>
+        <a href="MarketInsights.html" class="font-body text-body-sm text-primary">Market Insights</a>
+        <a href="../farmer-dashboard/FarmerDashboard.html" class="font-body text-body-sm text-text-secondary hover:text-primary">Farmer Portal</a>
+        <a href="../buyer-dashboard/BuyerDashboard.html" class="font-body text-body-sm text-text-secondary hover:text-primary">Buyer Portal</a>
+        <a href="../admin-dashboard/AdminDashboard.html" class="font-body text-body-sm text-text-secondary hover:text-primary">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+
+</body></html>

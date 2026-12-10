@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buyer Dashboard — KAIROS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#285C35',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#1E4628',
+        'on-primary-deep': '#FFFFFF',
+        'leaf-green': '#4F9D45',
+        'on-leaf-green': '#0F2612',
+        'harvest-green': '#78B947',
+        'on-harvest-green': '#13260B',
+        'secondary': '#F5C542',
+        'on-secondary': '#243B2A',
+        'harvest-orange': '#E99A35',
+        'on-harvest-orange': '#243B2A',
+        'sky-blue': '#76BCE5',
+        'on-sky-blue': '#142B3B',
+        'earth-brown': '#C9794B',
+        'on-earth-brown': '#1F120A',
+        'soft-gold': '#FFF7DD',
+        'on-soft-gold': '#243B2A',
+        'background': '#FFFDF5',
+        'on-background': '#243B2A',
+        'surface': '#FFFFFF',
+        'on-surface': '#243B2A',
+        'soft-green': '#F0F7E9',
+        'on-soft-green': '#243B2A',
+        'muted-surface': '#F4F6EE',
+        'on-muted-surface': '#243B2A',
+        'text-secondary': '#536153',
+        'text-muted': '#849084',
+        'border-subtle': '#E2EAE0',
+        'success': '#285C35',
+        'on-success': '#FFFFFF',
+        'warning': '#E99A35',
+        'on-warning': '#243B2A',
+        'danger': '#C9794B',
+        'on-danger': '#1F120A',
+        'info': '#76BCE5',
+        'on-info': '#142B3B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'lg': '14px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'card': '24px',
+        'lg': '32px',
+        'xl': '48px',
+        'section-mobile': '56px',
+        'page-desktop': '64px',
+        'section-desktop': '88px',
+      },
+      fontFamily: {
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-hero': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'headline-hero-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.7px', fontWeight: '800' }],
+        'headline-page': ['34px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-page-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-section': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-card': ['18px', { lineHeight: '25px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'interactive': '150ms',
+        'panel-enter': '280ms',
+        'scroll-reveal': '550ms',
+        'chart-draw': '900ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'panel-enter': '0ms',
+        'scroll-reveal': '0ms',
+        'chart-draw': '0ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'scroll-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'chart-draw': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    @keyframes kairosFadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .dash-enter { animation: kairosFadeUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .dash-enter { animation: none !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Fixed Desktop Sidebar (250px) -->
+  <aside class="hidden lg:flex flex-col justify-between w-[250px] shrink-0 min-h-[1024px] bg-surface border-r border-border-subtle p-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-lg">
+      <a href="../landing/LandingPage.html" class="inline-flex items-center gap-sm px-sm py-xs text-primary">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="6" fill="#285C35"></rect>
+          <path d="M8.5 19.5C8.5 13.5 12.5 9.5 19.5 8.5C18.5 15.5 14.5 19.5 8.5 19.5Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M8.5 19.5L14 14" stroke="#F5C542" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+        <span data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">KAIROS</span>
+      </a>
+
+      <nav aria-label="Buyer Workspace" class="flex flex-col gap-xs">
+        <a href="#dashboard" class="flex items-center gap-sm px-md h-11 rounded bg-soft-green text-primary font-label text-label-lg">
+          <i data-lucide="layout-dashboard" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Buyer Dashboard</span>
+        </a>
+        <a href="#discover" class="flex items-center gap-sm px-md h-11 rounded text-text-secondary hover:bg-background hover:text-on-surface font-body text-body-md transition-colors duration-interactive">
+          <i data-lucide="compass" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i>
+          <span data-design-text-token="body-md">Discover Crops</span>
+        </a>
+        <a href="#marketplace" class="flex items-center gap-sm px-md h-11 rounded text-text-secondary hover:bg-background hover:text-on-surface font-body text-body-md transition-colors duration-interactive">
+          <i data-lucide="store" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i>
+          <span data-design-text-token="body-md">Marketplace</span>
+        </a>
+        <a href="#purchase-requests" class="flex items-center gap-sm px-md h-11 rounded text-text-secondary hover:bg-background hover:text-on-surface font-body text-body-md transition-colors duration-interactive">
+          <i data-lucide="file-text" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i>
+          <span data-design-text-token="body-md">Purchase Requests</span>
+        </a>
+        <a href="#negotiations" class="flex items-center gap-sm px-md h-11 rounded text-text-secondary hover:bg-background hover:text-on-surface font-body text-body-md transition-colors duration-interactive">
+          <i data-lucide="message-square" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i>
+          <span data-design-text-token="body-md">Negotiations</span>
+        </a>
+        <a href="#orders" class="flex items-center gap-sm px-md h-11 rounded text-text-secondary hover:bg-background hover:text-on-surface font-body text-body-md transition-colors duration-interactive">
+          <i data-lucide="package" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i>
+          <span data-design-text-token="body-md">Orders</span>
+        </a>
+        <a href="#suppliers" class="flex items-center gap-sm px-md h-11 rounded text-text-secondary hover:bg-background hover:text-on-surface font-body text-body-md transition-colors duration-interactive">
+          <i data-lucide="users" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i>
+          <span data-design-text-token="body-md">Suppliers</span>
+        </a>
+        <a href="#analytics" class="flex items-center gap-sm px-md h-11 rounded text-text-secondary hover:bg-background hover:text-on-surface font-body text-body-md transition-colors duration-interactive">
+          <i data-lucide="bar-chart-3" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i>
+          <span data-design-text-token="body-md">Analytics</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-md border-t border-border-subtle flex items-center gap-sm px-sm">
+      <div class="w-9 h-9 rounded-pill bg-primary text-on-primary flex items-center justify-center font-label text-label-sm">AA</div>
+      <div class="min-w-0">
+        <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Ananya Agro</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-success">Verified Buyer</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0" style="background-image: linear-gradient(180deg, rgba(255, 253, 245, 0.91) 0%, rgba(255, 247, 221, 0.88) 100%), url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrDrXuMLdX9vJHddWvqcrd3mFbOMsijm0NBTxUG79Qi-meN1SJgUnO0JopW7P9utBvO2SyS0yWL7H6qWyAoPvTk4_PjF0nt4ANyzQcVjZxpgspqs5Tvcr56_Jah5OpmMHr56OHNv7wH_VtPKu7Fnf0eu36RdwAaAyBXa_ccUJpT06Lkpl5o7uSnFB7gcqiyFns9W_TPkCUrzo7PHrA48s2AwoxXVOv2pqxqgMvUwaNS2P917ntMuaZ9qBJi4_4KVdaRdovSe&#39;); background-size: cover; background-position: center; background-attachment: fixed;">
+    <!-- Topbar -->
+    <header class="bg-surface/90 backdrop-blur-md border-b border-border-subtle h-[68px] px-md lg:px-lg flex items-center justify-between gap-md">
+      <h1 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Buyer Dashboard</h1>
+      <div class="flex items-center gap-sm">
+        <div class="hidden md:flex relative items-center w-[280px]">
+          <span aria-hidden="true" class="absolute left-md text-text-muted pointer-events-none">
+            <i data-lucide="search" class="w-4 h-4" stroke-width="1.8"></i>
+          </span>
+          <input type="search" placeholder="Search crops, grades, or FPOs..." class="w-full h-[40px] pl-xl pr-md rounded-sm border border-border-subtle bg-background font-body text-body-sm text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-0">
+        </div>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded bg-surface border border-border-subtle text-on-surface hover:bg-muted-surface">
+          <i data-lucide="bell" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i>
+        </button>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm h-[40px] px-md rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-deep">
+          <i data-lucide="plus" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">New Purchase Request</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="dash-enter flex-1 p-md lg:p-lg flex flex-col gap-lg max-w-[1280px] w-full mx-auto">
+      <!-- Visual Procurement Banner -->
+      <section class="rounded-lg bg-gradient-to-r from-soft-green via-background to-soft-gold border border-border-subtle p-card grid grid-cols-1 lg:grid-cols-12 gap-md items-center">
+        <div class="lg:col-span-8 flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">Verified Wholesale Procurement</span>
+          <h2 data-design-text-token="headline-section" class="font-headline text-headline-section text-on-background">
+            Welcome back! Discover <em class="italic font-semibold text-primary">fresh agricultural</em> opportunities.
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">09 Dec 2026 • Direct from FPOs &amp; verified farmers • Illustrative demo data</p>
+        </div>
+        <div class="lg:col-span-4 rounded overflow-hidden border border-border-subtle h-[120px] group">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrXuMLdX9vJHddWvqcrd3mFbOMsijm0NBTxUG79Qi-meN1SJgUnO0JopW7P9utBvO2SyS0yWL7H6qWyAoPvTk4_PjF0nt4ANyzQcVjZxpgspqs5Tvcr56_Jah5OpmMHr56OHNv7wH_VtPKu7Fnf0eu36RdwAaAyBXa_ccUJpT06Lkpl5o7uSnFB7gcqiyFns9W_TPkCUrzo7PHrA48s2AwoxXVOv2pqxqgMvUwaNS2P917ntMuaZ9qBJi4_4KVdaRdovSe" alt="Wholesale agricultural grain market" class="w-full h-full object-cover transition-transform duration-scroll-reveal group-hover:scale-105">
+        </div>
+      </section>
+
+      <!-- 4 Summary Metrics -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md items-stretch">
+        <article class="bg-surface border border-border-subtle border-t-4 border-t-leaf-green rounded-lg p-card flex flex-col justify-between gap-sm h-full hover:border-leaf-green transition-colors duration-interactive">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Available Crop Listings</span>
+            <span class="w-8 h-8 rounded bg-soft-green text-primary inline-flex items-center justify-center"><i data-lucide="sprout" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i></span>
+          </div>
+          <p data-design-text-token="headline-section" class="font-headline text-headline-section text-on-surface tabular-nums">148</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Across 18 districts</span>
+        </article>
+
+        <article class="bg-surface border border-border-subtle border-t-4 border-t-primary rounded-lg p-card flex flex-col justify-between gap-sm h-full hover:border-primary transition-colors duration-interactive">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Active Purchase Requests</span>
+            <span class="w-8 h-8 rounded bg-soft-green text-primary inline-flex items-center justify-center"><i data-lucide="file-text" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i></span>
+          </div>
+          <p data-design-text-token="headline-section" class="font-headline text-headline-section text-on-surface tabular-nums">5</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">320 qtl requested</span>
+        </article>
+
+        <article class="bg-surface border border-border-subtle border-t-4 border-t-harvest-orange rounded-lg p-card flex flex-col justify-between gap-sm h-full hover:border-harvest-orange transition-colors duration-interactive">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Pending Negotiations</span>
+            <span class="w-8 h-8 rounded bg-soft-gold text-earth-brown inline-flex items-center justify-center"><i data-lucide="message-square" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i></span>
+          </div>
+          <p data-design-text-token="headline-section" class="font-headline text-headline-section text-on-surface tabular-nums">4</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-soft-gold bg-soft-gold px-sm py-xs rounded-pill w-fit">2 awaiting reply</span>
+        </article>
+
+        <article class="bg-surface border border-border-subtle border-t-4 border-t-sky-blue rounded-lg p-card flex flex-col justify-between gap-sm h-full hover:border-sky-blue transition-colors duration-interactive">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Completed Orders</span>
+            <span class="w-8 h-8 rounded bg-info text-on-info inline-flex items-center justify-center"><i data-lucide="check-circle-2" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i></span>
+          </div>
+          <p data-design-text-token="headline-section" class="font-headline text-headline-section text-on-surface tabular-nums">29</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">98.4% on-time delivery</span>
+        </article>
+      </section>
+
+      <!-- Recommended Crops -->
+      <section class="flex flex-col gap-md">
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <div>
+            <h3 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Recommended Crops</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Matched to your procurement profile</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-xs">
+            <span class="px-md py-xs rounded-pill bg-soft-green text-primary border border-leaf-green font-label text-label-sm">All Crops</span>
+            <span class="px-md py-xs rounded-pill bg-surface text-text-secondary border border-border-subtle font-label text-label-sm">Grains &amp; Paddy</span>
+            <span class="px-md py-xs rounded-pill bg-soft-gold text-on-soft-gold font-label text-label-sm">Spices</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-md items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group bg-surface border border-border-subtle rounded-lg overflow-hidden flex flex-col justify-between h-full hover:border-leaf-green transition-colors duration-interactive">
+            <div class="overflow-hidden h-[190px]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrChPYvwybYPJ7cj42Z84HFVQmelLGMbrL6Hms3RsmWyVqfOEpu8ZJ_mQOqGVkmcqFnf0KYrSQTbPKcCEwQMM4MRpGKXPFGBI0SBmaubaUJAZFfuS9UE1H0hwp1Xtp2_Hj4E1RWDL4NWPMnCNyi_aXM9fZ_uNDZoAJ_rthSuJE-NUCMFiMnPl8Ux46269n7d6umnaIh_p4vf7uPt6eJycOi1OhWYtoACu1jLNBidLD7QcnvjJOUjaGQEbqg" alt="Sona Masoori Paddy crop lot" class="w-full h-full object-cover transition-transform duration-scroll-reveal group-hover:scale-105">
+            </div>
+            <div class="p-card flex-1 flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="px-sm py-xs rounded-pill bg-soft-green text-on-soft-green font-label text-label-sm">Verified FPO</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums">45 qtl</span>
+                </div>
+                <h4 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Sona Masoori Paddy</h4>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Thanjavur, TN • Moisture 12.8%</p>
+              </div>
+              <div class="pt-sm border-t border-border-subtle flex items-center justify-between gap-sm">
+                <span data-design-text-token="headline-card" class="font-headline text-headline-card text-primary tabular-nums">₹3,120 / qtl</span>
+                <button type="button" class="h-[40px] px-md rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-deep active:scale-[0.98] transition-[transform,background-color] duration-interactive">Send Offer</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group bg-surface border border-border-subtle rounded-lg overflow-hidden flex flex-col justify-between h-full hover:border-leaf-green transition-colors duration-interactive">
+            <div class="overflow-hidden h-[190px]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqVVJCHvoFBgJGa9KKCsVxdvTOs_rbR9Dkll1HPbuj8-8LKR9CjoHi9HL07ReoPQl8Het6Bv-LlG2UDJXMgEDWwGj-iE6ofIEmBAofIaPEQpxBSKSWBzW8y3RNlJOur9uePoGErIO8qVx848YeuyGG3yrNPxTi8nuUyR-b3mvDNz5eqTclY4bErU1rCO2hN_RaLwQeKb0KLVqc27KZo1v-QPQglXNj4SrKGTzhRrq9FHE3O9s3bta7Y8bcYg" alt="Sharbati Wheat grain lot" class="w-full h-full object-cover transition-transform duration-scroll-reveal group-hover:scale-105">
+            </div>
+            <div class="p-card flex-1 flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="px-sm py-xs rounded-pill bg-soft-green text-on-soft-green font-label text-label-sm">Grade A</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums">120 qtl</span>
+                </div>
+                <h4 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Sharbati Wheat</h4>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Sehore, MP • Moisture 11.2%</p>
+              </div>
+              <div class="pt-sm border-t border-border-subtle flex items-center justify-between gap-sm">
+                <span data-design-text-token="headline-card" class="font-headline text-headline-card text-primary tabular-nums">₹2,480 / qtl</span>
+                <button type="button" class="h-[40px] px-md rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-deep active:scale-[0.98] transition-[transform,background-color] duration-interactive">Send Offer</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group bg-surface border border-border-subtle rounded-lg overflow-hidden flex flex-col justify-between h-full hover:border-harvest-orange transition-colors duration-interactive">
+            <div class="overflow-hidden h-[190px]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCpjQb0PlYfvGoxBubypMICWHWDeZP_i6KOStVEiUjxqtVuyu_Zyl1q3Ebz-6QB1xOIBbgj3O54l0jVbfyUyVh-kC0F2jwINn8oF8TZD2joUjH54WVLBnp_1-nKY-TWgLTYo6frmLmyvQ9yQQkYaO6UJlQLy4zSrYcMuSCZ91cagHg8IVEDmqM0OVihNnUGYzxeg4mChqw-OkIynIWnJoj4j6MWKqhPXLVmYPIsTYPTwR9CsM0yrHWSEiRjtGuCzg" alt="Erode Turmeric produce lot" class="w-full h-full object-cover transition-transform duration-scroll-reveal group-hover:scale-105">
+            </div>
+            <div class="p-card flex-1 flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="px-sm py-xs rounded-pill bg-soft-gold text-on-soft-gold font-label text-label-sm">Export Quality</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums">28 qtl</span>
+                </div>
+                <h4 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Erode Turmeric (Finger)</h4>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Erode, TN • Curcumin 4.1%</p>
+              </div>
+              <div class="pt-sm border-t border-border-subtle flex items-center justify-between gap-sm">
+                <span data-design-text-token="headline-card" class="font-headline text-headline-card text-primary tabular-nums">₹13,400 / qtl</span>
+                <button type="button" class="h-[40px] px-md rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-deep active:scale-[0.98] transition-[transform,background-color] duration-interactive">Send Offer</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Recently Added Listings & Order Activity -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+        <div class="lg:col-span-7 bg-surface border border-border-subtle rounded-lg overflow-hidden">
+          <div class="p-card border-b border-border-subtle flex items-center justify-between gap-sm">
+            <h3 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Recently Added Listings</h3>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Live marketplace feed</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border-subtle bg-muted-surface">
+                  <th class="py-sm px-md font-label text-label-sm text-text-secondary uppercase">Crop &amp; Supplier</th>
+                  <th class="py-sm px-md font-label text-label-sm text-text-secondary uppercase">Quantity</th>
+                  <th class="py-sm px-md font-label text-label-sm text-text-secondary uppercase text-right">Ask Price</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle">
+                <tr>
+                  <td class="py-md px-md">
+                    <p class="font-label text-label-lg text-on-surface">Black Gram (Urad)</p>
+                    <p class="font-body text-body-sm text-text-secondary">Rajesh Kumar • Thanjavur</p>
+                  </td>
+                  <td class="py-md px-md font-body text-body-sm text-text-secondary tabular-nums">39 qtl</td>
+                  <td class="py-md px-md font-body text-body-md text-on-surface text-right tabular-nums">₹8,250 / qtl</td>
+                </tr>
+                <tr>
+                  <td class="py-md px-md">
+                    <p class="font-label text-label-lg text-on-surface">Soybean JS-335</p>
+                    <p class="font-body text-body-sm text-text-secondary">Malwa FPO • Indore</p>
+                  </td>
+                  <td class="py-md px-md font-body text-body-sm text-text-secondary tabular-nums">85 qtl</td>
+                  <td class="py-md px-md font-body text-body-md text-on-surface text-right tabular-nums">₹4,620 / qtl</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-surface border border-border-subtle rounded-lg p-card flex flex-col gap-md">
+          <h3 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Purchase Requests &amp; Order Activity</h3>
+          <div class="flex flex-col gap-sm">
+            <div class="p-md rounded bg-background border border-border-subtle flex items-center justify-between gap-sm">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">Order #KR-4092 — Paddy</p>
+                <p class="font-body text-body-sm text-text-secondary">Dispatch scheduled 11 Dec • 45 qtl</p>
+              </div>
+              <span class="px-sm py-xs rounded-pill bg-soft-green text-on-soft-green font-label text-label-sm">In Transit</span>
+            </div>
+            <div class="p-md rounded bg-background border border-border-subtle flex items-center justify-between gap-sm">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">RFQ #PR-218 — Basmati Rice</p>
+                <p class="font-body text-body-sm text-text-secondary">3 verified suppliers responded</p>
+              </div>
+              <span class="px-sm py-xs rounded-pill bg-soft-gold text-on-soft-gold font-label text-label-sm">Review Quotes</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+
+</body></html>

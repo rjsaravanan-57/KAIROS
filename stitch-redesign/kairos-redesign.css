@@ -1,0 +1,366 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap");
+
+:root {
+  --kairos-leaf: #4f9d45;
+  --kairos-harvest: #78b947;
+  --kairos-botanical: #285c35;
+  --kairos-yellow: #f5c542;
+  --kairos-orange: #e99a35;
+  --kairos-sky: #76bce5;
+  --kairos-terracotta: #c9794b;
+  --kairos-cream: #fffdf5;
+  --kairos-greenwash: #f0f7e9;
+  --kairos-yellowwash: #fff7dd;
+  --kairos-ink: #243b2a;
+  --kairos-body: #536153;
+  --kairos-muted: #849084;
+  --kairos-border: rgba(40, 92, 53, 0.13);
+  --kairos-glass: rgba(255, 253, 245, 0.78);
+  --kairos-shadow: 0 12px 36px rgba(32, 61, 37, 0.12);
+  --kairos-font-hero: "Cormorant Garamond", Georgia, serif;
+  --kairos-font-heading: "Bricolage Grotesque", sans-serif;
+  --kairos-font-body: "DM Sans", sans-serif;
+  --kairos-font-editorial: "Playfair Display", Georgia, serif;
+  --kairos-font-hand: "Caveat", cursive;
+  --kairos-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body[data-kairos-redesign] {
+  display: block !important;
+  min-height: 100vh;
+  color: var(--kairos-ink);
+  font-family: var(--kairos-font-body);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(118, 188, 229, 0.18), transparent 34%),
+    radial-gradient(ellipse at 94% 95%, rgba(120, 185, 71, 0.16), transparent 34%),
+    var(--kairos-cream) !important;
+}
+
+body[data-kairos-redesign] h1,
+body[data-kairos-redesign] h2,
+body[data-kairos-redesign] h3,
+body[data-kairos-redesign] h4 {
+  color: var(--kairos-ink);
+  font-family: var(--kairos-font-heading);
+}
+
+body[data-kairos-area="public"] main h1 {
+  font-family: var(--kairos-font-hero);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+}
+
+body[data-kairos-redesign] p,
+body[data-kairos-redesign] label,
+body[data-kairos-redesign] button,
+body[data-kairos-redesign] input,
+body[data-kairos-redesign] select,
+body[data-kairos-redesign] textarea {
+  font-family: var(--kairos-font-body);
+}
+
+body[data-kairos-redesign] a,
+body[data-kairos-redesign] button {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+body[data-kairos-redesign] a:hover,
+body[data-kairos-redesign] button:hover {
+  transform: translateY(-1px);
+}
+
+body[data-kairos-redesign] button:active {
+  transform: scale(0.985);
+}
+
+body[data-kairos-redesign] aside.kairos-glass-nav,
+body[data-kairos-redesign] header.kairos-glass-nav {
+  position: sticky !important;
+  top: 12px !important;
+  z-index: 100 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  width: calc(100% - 28px) !important;
+  max-width: 1440px !important;
+  height: auto !important;
+  min-height: 60px !important;
+  max-height: none !important;
+  margin: 12px auto 18px !important;
+  padding: 8px 18px !important;
+  box-sizing: border-box !important;
+  flex: none !important;
+  overflow: visible !important;
+  border: 1px solid rgba(255, 255, 255, 0.82) !important;
+  border-radius: 999px !important;
+  color: var(--kairos-ink) !important;
+  background: var(--kairos-glass) !important;
+  box-shadow: var(--kairos-shadow) !important;
+  backdrop-filter: blur(22px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+}
+
+body[data-kairos-redesign] aside.kairos-glass-nav > div:first-child {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: clamp(10px, 2vw, 26px) !important;
+  min-width: 0 !important;
+}
+
+body[data-kairos-redesign] aside.kairos-glass-nav > div:last-child {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+body[data-kairos-redesign] header.kairos-glass-nav > div {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+body[data-kairos-redesign] header.kairos-glass-nav > div > .liquid-glass-island {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body[data-kairos-redesign] .kairos-glass-nav nav {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 4px !important;
+  min-width: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scrollbar-width: none !important;
+}
+
+body[data-kairos-redesign] .kairos-glass-nav nav::-webkit-scrollbar {
+  display: none;
+}
+
+body[data-kairos-redesign] .kairos-glass-nav nav a {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  gap: 7px !important;
+  min-height: 38px !important;
+  padding: 8px 12px !important;
+  border-radius: 999px !important;
+  color: var(--kairos-body) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
+
+body[data-kairos-redesign] .kairos-glass-nav nav a:hover,
+body[data-kairos-redesign] .kairos-glass-nav nav a[aria-current="page"],
+body[data-kairos-redesign] .kairos-glass-nav nav a.bg-soft-green {
+  color: var(--kairos-botanical) !important;
+  background: rgba(120, 185, 71, 0.19) !important;
+}
+
+body[data-kairos-redesign] .kairos-page-shell {
+  width: 100% !important;
+  max-width: 1440px !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+}
+
+body[data-kairos-redesign] main {
+  min-width: 0;
+}
+
+body[data-kairos-redesign] main img {
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+body[data-kairos-redesign] main img:hover {
+  transform: scale(1.015);
+  transition: transform 450ms var(--kairos-ease);
+}
+
+body[data-kairos-redesign] main [class*="bg-surface"],
+body[data-kairos-redesign] main [class*="bg-white"] {
+  border-color: var(--kairos-border) !important;
+}
+
+body[data-kairos-redesign] main table {
+  border-color: var(--kairos-border);
+}
+
+body[data-kairos-redesign] main th {
+  font-family: var(--kairos-font-heading);
+  letter-spacing: 0.01em;
+}
+
+body[data-kairos-redesign] main input,
+body[data-kairos-redesign] main select,
+body[data-kairos-redesign] main textarea {
+  border-color: rgba(40, 92, 53, 0.2) !important;
+  border-radius: 9px !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+}
+
+body[data-kairos-redesign] main input:focus,
+body[data-kairos-redesign] main select:focus,
+body[data-kairos-redesign] main textarea:focus {
+  outline: 2px solid rgba(79, 157, 69, 0.28);
+  outline-offset: 1px;
+}
+
+body[data-kairos-redesign] [data-kairos-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 550ms var(--kairos-ease),
+    transform 550ms var(--kairos-ease);
+  transition-delay: var(--kairos-reveal-delay, 0ms);
+}
+
+body[data-kairos-redesign] [data-kairos-reveal].kairos-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body[data-kairos-redesign] [data-kairos-image-reveal] {
+  clip-path: inset(0 0 16% 0 round 16px);
+  transition: clip-path 750ms var(--kairos-ease);
+}
+
+body[data-kairos-redesign] [data-kairos-image-reveal].kairos-visible {
+  clip-path: inset(0 0 0 0 round 16px);
+}
+
+@media (max-width: 900px) {
+  body[data-kairos-redesign] aside.kairos-glass-nav,
+  body[data-kairos-redesign] header.kairos-glass-nav {
+    width: calc(100% - 16px) !important;
+    margin: 8px auto 14px !important;
+    padding: 8px 12px !important;
+    border-radius: 22px !important;
+  }
+
+  body[data-kairos-redesign] aside.kairos-glass-nav > div:first-child {
+    flex-wrap: wrap !important;
+    gap: 6px 12px !important;
+  }
+
+  body[data-kairos-redesign] header.kairos-glass-nav > div {
+    flex-wrap: wrap !important;
+  }
+
+  body[data-kairos-redesign] .kairos-glass-nav nav {
+    flex-basis: 100% !important;
+    order: 2 !important;
+  }
+
+  body[data-kairos-redesign] .kairos-glass-nav nav a {
+    min-height: 36px !important;
+    padding: 7px 10px !important;
+    font-size: 12px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  body[data-kairos-redesign] {
+    padding: 0 8px 24px !important;
+  }
+
+  body[data-kairos-redesign] aside.kairos-glass-nav,
+  body[data-kairos-redesign] header.kairos-glass-nav {
+    position: sticky !important;
+    top: 6px !important;
+    min-height: 54px !important;
+    padding: 7px 10px !important;
+  }
+
+  body[data-kairos-redesign] aside.kairos-glass-nav > div:first-child {
+    gap: 4px 8px !important;
+  }
+
+  body[data-kairos-redesign] .kairos-glass-nav nav a {
+    padding: 7px 9px !important;
+  }
+
+  body[data-kairos-redesign] .kairos-page-shell {
+    width: 100% !important;
+  }
+
+  body[data-kairos-redesign] main {
+    padding-right: 12px !important;
+    padding-left: 12px !important;
+  }
+
+  body[data-kairos-redesign] main [class*="grid-cols-"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  body[data-kairos-redesign] main .overflow-x-auto {
+    max-width: 100%;
+    overflow-x: auto !important;
+  }
+
+  body[data-kairos-redesign] main table {
+    min-width: 640px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  body[data-kairos-redesign] *,
+  body[data-kairos-redesign] *::before,
+  body[data-kairos-redesign] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  body[data-kairos-redesign] [data-kairos-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  body[data-kairos-redesign] [data-kairos-image-reveal] {
+    clip-path: none !important;
+  }
+}

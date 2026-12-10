@@ -1,0 +1,363 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Overview — KAIROS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#285C35',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#1E4628',
+        'on-primary-deep': '#FFFFFF',
+        'leaf-green': '#4F9D45',
+        'on-leaf-green': '#0F2612',
+        'harvest-green': '#78B947',
+        'on-harvest-green': '#13260B',
+        'secondary': '#F5C542',
+        'on-secondary': '#243B2A',
+        'harvest-orange': '#E99A35',
+        'on-harvest-orange': '#243B2A',
+        'sky-blue': '#76BCE5',
+        'on-sky-blue': '#142B3B',
+        'earth-brown': '#C9794B',
+        'on-earth-brown': '#1F120A',
+        'soft-gold': '#FFF7DD',
+        'on-soft-gold': '#243B2A',
+        'background': '#FFFDF5',
+        'on-background': '#243B2A',
+        'surface': '#FFFFFF',
+        'on-surface': '#243B2A',
+        'soft-green': '#F0F7E9',
+        'on-soft-green': '#243B2A',
+        'muted-surface': '#F4F6EE',
+        'on-muted-surface': '#243B2A',
+        'text-secondary': '#536153',
+        'text-muted': '#849084',
+        'border-subtle': '#E2EAE0',
+        'success': '#285C35',
+        'on-success': '#FFFFFF',
+        'warning': '#E99A35',
+        'on-warning': '#243B2A',
+        'danger': '#C9794B',
+        'on-danger': '#1F120A',
+        'info': '#76BCE5',
+        'on-info': '#142B3B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'lg': '14px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'card': '24px',
+        'lg': '32px',
+        'xl': '48px',
+        'section-mobile': '56px',
+        'page-desktop': '64px',
+        'section-desktop': '88px',
+      },
+      fontFamily: {
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-hero': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'headline-hero-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.7px', fontWeight: '800' }],
+        'headline-page': ['34px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-page-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-section': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-card': ['18px', { lineHeight: '25px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'interactive': '150ms',
+        'panel-enter': '280ms',
+        'scroll-reveal': '550ms',
+        'chart-draw': '900ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'panel-enter': '0ms',
+        'scroll-reveal': '0ms',
+        'chart-draw': '0ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'scroll-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'chart-draw': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    @keyframes kairosFadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes kairosBarGrow {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+    .dash-enter { animation: kairosFadeUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .bar-grow { transform-box: fill-box; transform-origin: bottom; animation: kairosBarGrow 650ms 160ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .dash-enter, .bar-grow { animation: none !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Fixed Desktop Sidebar (250px) -->
+  <aside class="hidden lg:flex flex-col justify-between w-[250px] shrink-0 min-h-[1024px] bg-surface border-r border-border-subtle p-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-lg">
+      <a href="../landing/LandingPage.html" class="inline-flex items-center gap-sm px-sm py-xs text-primary">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="6" fill="#285C35"></rect>
+          <path d="M8.5 19.5C8.5 13.5 12.5 9.5 19.5 8.5C18.5 15.5 14.5 19.5 8.5 19.5Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M8.5 19.5L14 14" stroke="#F5C542" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+        <span data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">KAIROS</span>
+      </a>
+
+      <nav aria-label="Admin Workspace" class="flex flex-col gap-xs">
+        <a href="#overview" class="flex items-center gap-sm px-md h-11 rounded bg-soft-green text-primary font-label text-label-lg">
+          <i data-lucide="layout-dashboard" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Admin Overview</span>
+        </a>
+        <a href="#users" class="flex items-center gap-sm px-md h-11 rounded text-text-secondary hover:bg-background hover:text-on-surface font-body text-body-md transition-colors duration-interactive">
+          <i data-lucide="users" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i>
+          <span data-design-text-token="body-md">User Management</span>
+        </a>
+        <a href="#crops" class="flex items-center gap-sm px-md h-11 rounded text-text-secondary hover:bg-background hover:text-on-surface font-body text-body-md transition-colors duration-interactive">
+          <i data-lucide="sprout" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i>
+          <span data-design-text-token="body-md">Crop Management</span>
+        </a>
+        <a href="#listings" class="flex items-center gap-sm px-md h-11 rounded text-text-secondary hover:bg-background hover:text-on-surface font-body text-body-md transition-colors duration-interactive">
+          <i data-lucide="clipboard-list" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i>
+          <span data-design-text-token="body-md">Listing Management</span>
+        </a>
+        <a href="#transactions" class="flex items-center gap-sm px-md h-11 rounded text-text-secondary hover:bg-background hover:text-on-surface font-body text-body-md transition-colors duration-interactive">
+          <i data-lucide="indian-rupee" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i>
+          <span data-design-text-token="body-md">Transactions</span>
+        </a>
+        <a href="#verification" class="flex items-center gap-sm px-md h-11 rounded text-text-secondary hover:bg-background hover:text-on-surface font-body text-body-md transition-colors duration-interactive">
+          <i data-lucide="shield-check" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i>
+          <span data-design-text-token="body-md">User Verification</span>
+        </a>
+        <a href="#complaints" class="flex items-center gap-sm px-md h-11 rounded text-text-secondary hover:bg-background hover:text-on-surface font-body text-body-md transition-colors duration-interactive">
+          <i data-lucide="alert-circle" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i>
+          <span data-design-text-token="body-md">Complaints</span>
+        </a>
+        <a href="#reports" class="flex items-center gap-sm px-md h-11 rounded text-text-secondary hover:bg-background hover:text-on-surface font-body text-body-md transition-colors duration-interactive">
+          <i data-lucide="file-bar-chart" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i>
+          <span data-design-text-token="body-md">Reports</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-md border-t border-border-subtle flex items-center gap-sm px-sm">
+      <div class="w-9 h-9 rounded-pill bg-primary-deep text-on-primary flex items-center justify-center font-label text-label-sm">VM</div>
+      <div class="min-w-0">
+        <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Vikram Mehta</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Platform Admin</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0" style="background-image: linear-gradient(180deg, rgba(255, 253, 245, 0.92) 0%, rgba(240, 247, 233, 0.90) 100%), url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrBqVVJCHvoFBgJGa9KKCsVxdvTOs_rbR9Dkll1HPbuj8-8LKR9CjoHi9HL07ReoPQl8Het6Bv-LlG2UDJXMgEDWwGj-iE6ofIEmBAofIaPEQpxBSKSWBzW8y3RNlJOur9uePoGErIO8qVx848YeuyGG3yrNPxTi8nuUyR-b3mvDNz5eqTclY4bErU1rCO2hN_RaLwQeKb0KLVqc27KZo1v-QPQglXNj4SrKGTzhRrq9FHE3O9s3bta7Y8bcYg&#39;); background-size: cover; background-position: center; background-attachment: fixed;">
+    <!-- Topbar -->
+    <header class="bg-surface/90 backdrop-blur-md border-b border-border-subtle h-[68px] px-md lg:px-lg flex items-center justify-between gap-md">
+      <h1 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Admin Overview</h1>
+      <div class="flex items-center gap-sm">
+        <div class="hidden md:flex relative items-center w-[260px]">
+          <span aria-hidden="true" class="absolute left-md text-text-muted pointer-events-none">
+            <i data-lucide="search" class="w-4 h-4" stroke-width="1.8"></i>
+          </span>
+          <input type="search" placeholder="Search users, KYC, or orders..." class="w-full h-[40px] pl-xl pr-md rounded-sm border border-border-subtle bg-background font-body text-body-sm text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-0">
+        </div>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded bg-surface border border-border-subtle text-on-surface hover:bg-muted-surface">
+          <i data-lucide="bell" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="dash-enter flex-1 p-md lg:p-lg flex flex-col gap-lg max-w-[1280px] w-full mx-auto">
+      <!-- Governance Banner -->
+      <section class="rounded-lg bg-gradient-to-r from-soft-green via-background to-soft-gold border border-border-subtle p-card flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">Platform Governance</span>
+          <h2 data-design-text-token="headline-section" class="font-headline text-headline-section text-on-background">
+            Platform <em class="italic font-semibold text-primary">Operations</em> &amp; Verification
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">09 Dec 2026 • Operations &amp; governance summary (Illustrative demo data)</p>
+        </div>
+        <div class="inline-flex items-center gap-sm px-md py-sm rounded-pill bg-surface border border-border-subtle">
+          <span class="w-2 h-2 rounded-pill bg-leaf-green"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">All 24 Mandis Online</span>
+        </div>
+      </section>
+
+      <!-- 4 Summary Metrics -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md items-stretch">
+        <article class="bg-surface border border-border-subtle border-t-4 border-t-leaf-green rounded-lg p-card flex flex-col justify-between gap-sm h-full hover:border-leaf-green transition-colors duration-interactive">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Registered Farmers</span>
+            <span class="w-8 h-8 rounded bg-soft-green text-primary inline-flex items-center justify-center"><i data-lucide="users" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i></span>
+          </div>
+          <p data-design-text-token="headline-section" class="font-headline text-headline-section text-on-surface tabular-nums">12,480</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums">+6.2% this month</span>
+        </article>
+
+        <article class="bg-surface border border-border-subtle border-t-4 border-t-sky-blue rounded-lg p-card flex flex-col justify-between gap-sm h-full hover:border-sky-blue transition-colors duration-interactive">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Registered Buyers</span>
+            <span class="w-8 h-8 rounded bg-info text-on-info inline-flex items-center justify-center"><i data-lucide="building-2" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i></span>
+          </div>
+          <p data-design-text-token="headline-section" class="font-headline text-headline-section text-on-surface tabular-nums">840</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">14 awaiting KYC</span>
+        </article>
+
+        <article class="bg-surface border border-border-subtle border-t-4 border-t-secondary rounded-lg p-card flex flex-col justify-between gap-sm h-full hover:border-harvest-orange transition-colors duration-interactive">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Active Listings</span>
+            <span class="w-8 h-8 rounded bg-soft-gold text-on-soft-gold inline-flex items-center justify-center"><i data-lucide="sprout" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i></span>
+          </div>
+          <p data-design-text-token="headline-section" class="font-headline text-headline-section text-on-surface tabular-nums">1,924</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Across 24 commodities</span>
+        </article>
+
+        <article class="bg-surface border border-border-subtle border-t-4 border-t-primary rounded-lg p-card flex flex-col justify-between gap-sm h-full hover:border-primary transition-colors duration-interactive">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Total Transactions</span>
+            <span class="w-8 h-8 rounded bg-soft-green text-primary inline-flex items-center justify-center"><i data-lucide="indian-rupee" class="w-4 h-4" stroke-width="1.8" aria-hidden="true"></i></span>
+          </div>
+          <p data-design-text-token="headline-section" class="font-headline text-headline-section text-on-surface tabular-nums">₹18.4 Cr</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums">+11.4% MoM volume</span>
+        </article>
+      </section>
+
+      <!-- User Growth & Transaction Overview -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+        <div class="lg:col-span-7 bg-surface border border-border-subtle rounded-lg p-card flex flex-col justify-between gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <div>
+              <h3 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Transaction Overview (Last 6 Months)</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Settled GMV in ₹ Crores (Illustrative demo data)</p>
+            </div>
+            <span class="px-sm py-xs rounded-pill bg-soft-green text-on-soft-green font-label text-label-sm">+11.4% Growth</span>
+          </div>
+          <svg viewBox="0 0 560 170" class="w-full h-[170px]" role="img" aria-label="Monthly transaction volume bar chart">
+            <line x1="35" y1="20" x2="540" y2="20" stroke="#E2EAE0" stroke-dasharray="3 3"></line>
+            <line x1="35" y1="75" x2="540" y2="75" stroke="#E2EAE0" stroke-dasharray="3 3"></line>
+            <line x1="35" y1="130" x2="540" y2="130" stroke="#E2EAE0"></line>
+            <text x="0" y="24" fill="#536153" font-size="11" font-family="DM Sans, sans-serif">₹4Cr</text>
+            <text x="0" y="79" fill="#536153" font-size="11" font-family="DM Sans, sans-serif">₹2Cr</text>
+            <text x="0" y="134" fill="#536153" font-size="11" font-family="DM Sans, sans-serif">₹0</text>
+            <rect class="bar-grow" x="60" y="78" width="42" height="52" rx="4" fill="#78B947"></rect>
+            <rect class="bar-grow" x="140" y="68" width="42" height="62" rx="4" fill="#78B947"></rect>
+            <rect class="bar-grow" x="220" y="54" width="42" height="76" rx="4" fill="#4F9D45"></rect>
+            <rect class="bar-grow" x="300" y="48" width="42" height="82" rx="4" fill="#4F9D45"></rect>
+            <rect class="bar-grow" x="380" y="34" width="42" height="96" rx="4" fill="#285C35"></rect>
+            <rect class="bar-grow" x="460" y="24" width="42" height="106" rx="4" fill="#E99A35"></rect>
+            <text x="70" y="152" fill="#536153" font-size="11" font-family="DM Sans, sans-serif">Jul</text>
+            <text x="150" y="152" fill="#536153" font-size="11" font-family="DM Sans, sans-serif">Aug</text>
+            <text x="230" y="152" fill="#536153" font-size="11" font-family="DM Sans, sans-serif">Sep</text>
+            <text x="310" y="152" fill="#536153" font-size="11" font-family="DM Sans, sans-serif">Oct</text>
+            <text x="390" y="152" fill="#536153" font-size="11" font-family="DM Sans, sans-serif">Nov</text>
+            <text x="470" y="152" fill="#243B2A" font-size="11" font-weight="600" font-family="DM Sans, sans-serif">Dec</text>
+          </svg>
+        </div>
+
+        <div class="lg:col-span-5 bg-gradient-to-br from-soft-gold to-background border border-border-subtle rounded-lg p-card flex flex-col justify-between gap-md">
+          <div>
+            <h3 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Recent Complaints &amp; Platform Activity</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-xs">Items requiring administrator attention</p>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <div class="p-md rounded bg-surface border border-border-subtle flex items-center justify-between gap-sm">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">Moisture variance dispute (#CMP-104)</p>
+                <p class="font-body text-body-sm text-text-secondary">Order #KR-4071 • Karnal Mandi</p>
+              </div>
+              <span class="px-sm py-xs rounded-pill bg-danger text-on-danger font-label text-label-sm">Open</span>
+            </div>
+            <div class="p-md rounded bg-surface border border-border-subtle flex items-center justify-between gap-sm">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">FPO bulk onboarding approved</p>
+                <p class="font-body text-body-sm text-text-secondary">Cauvery Delta FPO • 180 members</p>
+              </div>
+              <span class="px-sm py-xs rounded-pill bg-soft-green text-on-soft-green font-label text-label-sm">Resolved</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Verification Requests Table -->
+      <section class="bg-surface border border-border-subtle rounded-lg overflow-hidden">
+        <div class="p-card border-b border-border-subtle bg-soft-green flex flex-wrap items-center justify-between gap-sm">
+          <div>
+            <h3 data-design-text-token="headline-card" class="font-headline text-headline-card text-on-surface">Verification Requests</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Review GST and APMC mandi licenses before granting trading access</p>
+          </div>
+          <span class="px-sm py-xs rounded-pill bg-secondary text-on-secondary font-label text-label-sm">14 Pending</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-border-subtle bg-muted-surface">
+                <th class="py-sm px-md font-label text-label-sm text-text-secondary uppercase">Applicant</th>
+                <th class="py-sm px-md font-label text-label-sm text-text-secondary uppercase">Role</th>
+                <th class="py-sm px-md font-label text-label-sm text-text-secondary uppercase">Region</th>
+                <th class="py-sm px-md font-label text-label-sm text-text-secondary uppercase">Submitted</th>
+                <th class="py-sm px-md font-label text-label-sm text-text-secondary uppercase text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border-subtle">
+              <tr>
+                <td class="py-md px-md font-label text-label-lg text-on-surface">Deccan Grain Mills Pvt Ltd</td>
+                <td class="py-md px-md font-body text-body-sm text-text-secondary">Wholesaler / Miller</td>
+                <td class="py-md px-md font-body text-body-sm text-text-secondary">Hyderabad, TS</td>
+                <td class="py-md px-md font-body text-body-sm text-text-secondary tabular-nums">08 Dec 2026</td>
+                <td class="py-md px-md text-right">
+                  <button type="button" class="h-9 px-md rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-deep">Review KYC</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-md px-md font-label text-label-lg text-on-surface">Sahyadri Farmers Collective</td>
+                <td class="py-md px-md font-body text-body-sm text-text-secondary">FPO</td>
+                <td class="py-md px-md font-body text-body-sm text-text-secondary">Nashik, MH</td>
+                <td class="py-md px-md font-body text-body-sm text-text-secondary tabular-nums">09 Dec 2026</td>
+                <td class="py-md px-md text-right">
+                  <button type="button" class="h-[36px] px-md rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-deep">Review KYC</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+
+</body></html>
