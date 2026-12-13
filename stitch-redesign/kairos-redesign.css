@@ -205,6 +205,42 @@ body[data-kairos-redesign] main {
   min-width: 0;
 }
 
+@media (min-width: 1024px) {
+  body[data-kairos-screen="kairos_landing_page"] .stitch-screen #home > div > .grid > :first-child {
+    grid-column: span 7 / span 7;
+  }
+
+  body[data-kairos-screen="kairos_landing_page"] .stitch-screen #home > div > .grid > :last-child {
+    grid-column: span 5 / span 5;
+  }
+}
+
+@media (min-width: 1200px) {
+  body[data-kairos-screen="kairos_landing_page"] .stitch-screen #home > div {
+    max-width: 1440px;
+  }
+}
+
+body[data-kairos-screen="kairos_market_insights"] .stitch-screen main > section > div > div:first-child > div:first-child {
+  flex: 1 1 36rem;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+
+body[data-kairos-area="buyer"] .stitch-screen > div,
+body[data-kairos-area="farmer"] .stitch-screen > div,
+body[data-kairos-area="admin"] .stitch-screen > div {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+body[data-kairos-screen="kairos_buyer_dashboard"] .stitch-screen > div > div > main,
+body[data-kairos-screen="kairos_farmer_dashboard"] .stitch-screen > div > div > main,
+body[data-kairos-screen="kairos_admin_dashboard"] .stitch-screen > div > div > main {
+  max-width: 1440px;
+}
+
 body[data-kairos-redesign] main img {
   border-radius: 16px;
   object-fit: cover;

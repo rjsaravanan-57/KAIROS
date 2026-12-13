@@ -1,7 +1,18 @@
 import { NavLink } from 'react-router-dom'
+import { ArrowLeftRight } from 'lucide-react'
 import { BrandMark } from '../ui/BrandMark.jsx'
+import { useAuth } from '../../store/authStore.jsx'
 
 export function Sidebar({ items, label }) {
+  const { role, loginWithDevelopmentSession } = useAuth()
+  const nextRole = role === 'farmer' ? 'buyer' : role === 'buyer' ? 'farmer' : null
+
+  const switchWorkspace = () => {
+    if (!nextRole) return
+    loginWithDevelopmentSession(nextRole)
+    window.location.assign(`/${nextRole}/dashboard`)
+  }
+
   return (
     <header className="sticky top-3 z-40 mx-auto mt-3 w-[calc(100%-24px)] max-w-[1400px] rounded-full border border-white/80 bg-white/85 px-3 py-2 shadow-[0_12px_32px_rgba(24,59,42,0.12)] backdrop-blur-xl md:px-4">
       <div className="flex min-h-12 items-center gap-3 md:gap-5">
@@ -21,6 +32,18 @@ export function Sidebar({ items, label }) {
             </NavLink>
           ))}
         </nav>
+        {nextRole && (
+          <button
+            type="button"
+            onClick={switchWorkspace}
+            aria-label={`Switch to ${nextRole} workspace`}
+            title={`Switch to ${nextRole} workspace`}
+            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-soft-green px-3 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-white md:text-sm"
+          >
+            <ArrowLeftRight className="h-4 w-4" strokeWidth={1.8} />
+            <span>Switch to {nextRole}</span>
+          </button>
+        )}
         <span className="hidden shrink-0 rounded-full bg-soft-gold px-3 py-2 text-xs font-semibold text-text-secondary md:inline-flex">{label}</span>
       </div>
     </header>
