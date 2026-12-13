@@ -1,5 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { useAuth } from '../../store/authStore.jsx'
+import { useDemoStore } from '../../store/demoStore.jsx'
+import { useUi } from '../../store/uiStore.jsx'
+import {
+  handleScreenChange,
+  handleScreenClick,
+  handleScreenInput,
+  handleScreenSubmit,
+  syncDemoScreen,
+} from './screenInteractions.js'
 import { resolveLegacyHtmlRoute } from './stitchRoutes.js'
 
 const screenLoaders = import.meta.glob('../../../stitch-redesign/*/code.html', {
@@ -52,6 +62,9 @@ export function StitchScreen({ screenId, title, areaOverride, discloseDemoData =
   const [loadFailure, setLoadFailure] = useState(null)
   const navigate = useNavigate()
   const location = useLocation()
+  const { loginWithDevelopmentSession } = useAuth()
+  const { data, actions } = useDemoStore()
+  const { notify } = useUi()
   const currentPath = `${location.pathname}${location.search}`
   const loader = screenLoadersById[screenId]
   const screen = loadedScreen?.id === screenId ? loadedScreen.content : null
@@ -75,15 +88,40 @@ export function StitchScreen({ screenId, title, areaOverride, discloseDemoData =
 
   const handleClickCapture = useMemo(() => (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const handled = handleScreenClick(event, {
+      actions,
+      data,
+      loginWithDevelopmentSession,
+      navigate,
+      notify,
+      pathname: location.pathname,
+      root: rootRef.current,
+      screenId,
+    })
+    if (handled) {
+      event.preventDefault()
+      return
+    }
+
     const anchor = event.target.closest?.('a[href]')
     if (!anchor || anchor.target === '_blank') return
 
-    const route = resolveLegacyHtmlRoute(anchor.getAttribute('href'), screenId)
+    const href = anchor.getAttribute('href')
+    if (href?.startsWith('/')) {
+      event.preventDefault()
+      if (href !== currentPath) navigate(href)
+      return
+    }
+
+    const route = resolveLegacyHtmlRoute(href, screenId)
     if (!route) return
 
     event.preventDefault()
     if (route !== currentPath) navigate(route)
-  }, [currentPath, navigate, screenId])
+  }, [actions, currentPath, data, location.pathname, loginWithDevelopmentSession, navigate, notify, screenId])
+
+  const handleInputCapture = useMemo(() => (event) => handleScreenInput(event, rootRef.current), [])
+  const handleChangeCapture = useMemo(() => (event) => handleScreenChange(event, rootRef.current), [])
 
   useEffect(() => {
     if (!screen || !rootRef.current) return undefined
@@ -154,6 +192,29 @@ export function StitchScreen({ screenId, title, areaOverride, discloseDemoData =
     }
   }, [areaOverride, screen, screenId])
 
+  useEffect(() => {
+    if (!screen || !rootRef.current) return
+    syncDemoScreen(rootRef.current, screenId, data, location.search)
+  }, [data, location.search, screen, screenId])
+
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root || !screen) return undefined
+
+    const handleSubmit = (event) => handleScreenSubmit(event, {
+      actions,
+      data,
+      loginWithDevelopmentSession,
+      navigate,
+      notify,
+      pathname: location.pathname,
+      root,
+      screenId,
+    })
+    root.addEventListener('submit', handleSubmit, true)
+    return () => root.removeEventListener('submit', handleSubmit, true)
+  }, [actions, data, location.pathname, loginWithDevelopmentSession, navigate, notify, screen, screenId])
+
   if (!loader || loadError) {
     return <div className="mx-auto max-w-3xl p-8" role="alert">
       <h1 className="font-headline text-2xl font-bold text-text-primary">Unable to load this screen</h1>
@@ -171,6 +232,8 @@ export function StitchScreen({ screenId, title, areaOverride, discloseDemoData =
       className={`stitch-screen w-full overflow-x-hidden ${screen.className}`}
       data-stitch-screen={screenId}
       onClickCapture={handleClickCapture}
+      onInputCapture={handleInputCapture}
+      onChangeCapture={handleChangeCapture}
     >
       {discloseDemoData && (
         <div className="mx-auto w-full max-w-[1440px] px-5 pt-4 md:px-8">

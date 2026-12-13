@@ -18,12 +18,14 @@ export function AuthProvider({ children }) {
     isAuthenticated: Boolean(session?.accessToken),
     role: session?.user?.role ?? null,
     verificationStatus: session?.user?.verificationStatus ?? 'unverified',
-    loginWithDevelopmentSession: (role = 'farmer') => {
+    loginWithDevelopmentSession: (role = 'farmer', profile = {}) => {
       const devSession = {
         accessToken: 'development-session',
         user: {
           id: `dev-${role}`,
-          name: role === 'admin' ? 'Vikram Mehta' : role === 'buyer' ? 'Ananya Agro' : 'Rajesh Kumar',
+          name: profile?.name || (role === 'admin' ? 'Vikram Mehta' : role === 'buyer' ? 'Ananya Agro' : 'Rajesh Kumar'),
+          email: profile?.email || '',
+          phone: profile?.phone || '',
           role,
           verificationStatus: role === 'buyer' ? 'verified' : 'pending',
         },
