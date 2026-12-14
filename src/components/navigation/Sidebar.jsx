@@ -1,16 +1,22 @@
-import { NavLink } from 'react-router-dom'
-import { ArrowLeftRight } from 'lucide-react'
+import { NavLink, useNavigate } from 'react-router-dom'
+import { ArrowLeftRight, LogOut } from 'lucide-react'
 import { BrandMark } from '../ui/BrandMark.jsx'
 import { useAuth } from '../../store/authStore.jsx'
 
 export function Sidebar({ items, label }) {
-  const { role, loginWithDevelopmentSession } = useAuth()
+  const navigate = useNavigate()
+  const { role, loginWithDevelopmentSession, logout } = useAuth()
   const nextRole = role === 'farmer' ? 'buyer' : role === 'buyer' ? 'farmer' : null
 
   const switchWorkspace = () => {
     if (!nextRole) return
     loginWithDevelopmentSession(nextRole)
     window.location.assign(`/${nextRole}/dashboard`)
+  }
+
+  const signOut = () => {
+    logout()
+    navigate('/auth/login', { replace: true })
   }
 
   return (
@@ -44,6 +50,16 @@ export function Sidebar({ items, label }) {
             <span>Switch to {nextRole}</span>
           </button>
         )}
+        <button
+          type="button"
+          onClick={signOut}
+          aria-label="Sign out"
+          title="Sign out"
+          className="inline-flex shrink-0 items-center gap-2 rounded-full border border-border-subtle bg-white px-3 py-2 text-xs font-semibold text-text-secondary transition-colors hover:border-earth-brown hover:text-earth-brown md:text-sm"
+        >
+          <LogOut className="h-4 w-4" strokeWidth={1.8} />
+          <span>Sign out</span>
+        </button>
         <span className="hidden shrink-0 rounded-full bg-soft-gold px-3 py-2 text-xs font-semibold text-text-secondary md:inline-flex">{label}</span>
       </div>
     </header>

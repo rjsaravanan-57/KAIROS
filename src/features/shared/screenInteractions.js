@@ -738,7 +738,7 @@ function syncGrievances(root, screenId, pathname, grievances) {
       const heading = card.querySelector('h2')
       if (heading) heading.textContent = `#${grievance.id} • ${grievance.category} (#${grievance.orderId})`
       const description = card.querySelector('p')
-      if (description) description.textContent = `Filed by Cauvery FPO • Status: ${grievance.status}`
+      if (description) description.textContent = `Filed by Kaveri Delta FPO • Status: ${grievance.status}`
       const link = card.querySelector('a')
       if (link) link.href = `/admin/complaints/${grievance.id}`
     })
@@ -819,6 +819,52 @@ function syncNotifications(root, notifications) {
   })
 }
 
+function syncTamilNaduDemoContent(root) {
+  const replacements = [
+    ['Sona Masoori Paddy', 'Arisi (Sona Masoori Rice)'],
+    ['Erode Turmeric (Finger)', 'Manjal (Erode Finger Turmeric)'],
+    ['Sharbati Wheat', 'Godhumai (Wheat)'],
+    ['Black Gram (Urad)', 'Ulundu (Black Gram)'],
+    ['Soybean JS-335', 'Cholam (Sorghum)'],
+    ['Basmati Rice', 'Arisi (Rice)'],
+    ['Rice (Basmati)', 'Arisi (Rice)'],
+    ['Soybean', 'Cholam (Sorghum)'],
+    ['Sehore, MP', 'Pollachi, TN'],
+    ['Indore, MP', 'Dindigul, TN'],
+    ['Karnal, HR', 'Tiruchirappalli, TN'],
+    ['Rajkot, GJ', 'Madurai, TN'],
+    ['Malwa FPO', 'Pollachi FPO'],
+    ['Malwa Agro Collective', 'Pollachi Agro Collective'],
+    ['Madhya Pradesh', 'Tamil Nadu (Western Districts)'],
+    ['North Ridge', 'Pollachi'],
+    ['Orathanadu', 'Thanjavur'],
+    ['Cauvery Delta FPO', 'Kaveri Delta FPO'],
+    ['Cauvery Delta', 'Thanjavur Delta'],
+    ['Sehore', 'Pollachi'],
+    ['Indore', 'Dindigul'],
+    ['Karnal', 'Tiruchirappalli'],
+    ['Rajkot', 'Madurai'],
+    ['Malwa', 'Pollachi'],
+    ['Wheat Price Trend', 'Godhumai (Wheat) Price Trend'],
+    ['Wheat Price', 'Godhumai (Wheat) Price'],
+    ['Cotton', 'Paruthi (Cotton)'],
+  ]
+
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+  const textNodes = []
+  while (walker.nextNode()) textNodes.push(walker.currentNode)
+
+  textNodes.forEach((node) => {
+    let text = node.textContent
+    replacements.forEach(([from, to]) => {
+      text = text.split(from).join(to)
+    })
+    if (text.trim() === 'Wheat') text = 'Godhumai (Wheat)'
+    if (text.trim() === 'Paddy') text = 'Arisi (Rice)'
+    node.textContent = text
+  })
+}
+
 function syncEditForm(root, screenId, pathname, data) {
   const assign = (id, value) => {
     const field = root.querySelector(`#${id}`)
@@ -875,6 +921,7 @@ export function syncDemoScreen(root, screenId, data, search) {
   syncOrderScreen(root, screenId, window.location.pathname, data.orders)
   syncCropOptions(root, screenId, data.crops)
   syncEditForm(root, screenId, window.location.pathname, data)
+  syncTamilNaduDemoContent(root)
 
   const query = new URLSearchParams(search).get('q')
   if (query) {
