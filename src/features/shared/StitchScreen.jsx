@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../store/authStore.jsx'
 import { useDemoStore } from '../../store/demoStore.jsx'
 import { useUi } from '../../store/uiStore.jsx'
+import paddyField from '../../assets/paddy-field.png'
 import {
   handleScreenChange,
   handleScreenClick,
@@ -24,7 +25,23 @@ const screenLoadersById = Object.fromEntries(
   ]),
 )
 
-function extractScreen(source, replaceLucideIcons) {
+function reducePhotoOverlayOpacity(body) {
+  body.querySelectorAll('[style*="background-image"]').forEach((element) => {
+    const backgroundImage = element.style.backgroundImage
+    if (!backgroundImage || !/linear-gradient/i.test(backgroundImage) || !/url\(/i.test(backgroundImage)) return
+
+    element.style.backgroundImage = backgroundImage.replace(/rgba\(([^)]+)\)/gi, (color) => {
+      const channels = color.slice(color.indexOf('(') + 1, -1).split(',')
+      if (channels.length !== 4) return color
+      const opacity = Number(channels[3])
+      if (!Number.isFinite(opacity) || opacity <= 0.65) return color
+      channels[3] = ` ${Math.max(opacity - 0.07, 0.6).toFixed(2)}`
+      return `rgba(${channels.join(',')})`
+    })
+  })
+}
+
+function extractScreen(source, replaceLucideIcons, screenId) {
   const parsed = new DOMParser().parseFromString(source, 'text/html')
   const body = parsed.body
   const area = body.getAttribute('data-kairos-area') || 'public'
@@ -36,9 +53,29 @@ function extractScreen(source, replaceLucideIcons) {
     body.querySelectorAll('aside').forEach((aside) => {
       if (aside.querySelector('nav')) aside.remove()
     })
+    const workspaceHeader = [...body.querySelectorAll('header')].find((header) => header.classList.contains('bg-surface/90'))
+    workspaceHeader?.classList.remove('bg-surface/90', 'border-b', 'border-border-subtle')
+    workspaceHeader?.classList.add('kairos-glass-navbar', 'kairos-workspace-navbar')
+  }
+
+  if (screenId === 'kairos_landing_page') {
+    const hero = body.querySelector('#home')
+    if (hero) {
+      hero.style.backgroundImage = `linear-gradient(90deg, rgba(255, 253, 245, 0.78) 0%, rgba(240, 247, 233, 0.62) 42%, rgba(255, 247, 221, 0.16) 72%, rgba(255, 247, 221, 0) 100%), url("${paddyField}")`
+      hero.style.backgroundSize = 'cover'
+      hero.style.backgroundPosition = 'center'
+      const heroPhoto = hero.querySelector('img')
+      if (heroPhoto) {
+        heroPhoto.src = paddyField
+        heroPhoto.alt = 'Green agricultural field with crops and a tractor'
+        heroPhoto.style.objectFit = 'cover'
+        heroPhoto.style.objectPosition = '60% center'
+      }
+    }
   }
 
   body.querySelectorAll('script').forEach((script) => script.remove())
+  reducePhotoOverlayOpacity(body)
   replaceLucideIcons(body)
 
   const styles = [...parsed.head.querySelectorAll('style')]
@@ -77,7 +114,7 @@ export function StitchScreen({ screenId, title, areaOverride, discloseDemoData =
     loader()
       .then(async (source) => {
         const { replaceLucideIcons } = await import('./stitchIcons.js')
-        if (active) setLoadedScreen({ id: screenId, content: extractScreen(source, replaceLucideIcons) })
+        if (active) setLoadedScreen({ id: screenId, content: extractScreen(source, replaceLucideIcons, screenId) })
       })
       .catch((error) => {
         if (active) setLoadFailure({ id: screenId, error })
@@ -229,7 +266,7 @@ export function StitchScreen({ screenId, title, areaOverride, discloseDemoData =
   return (
     <div
       ref={rootRef}
-      className={`stitch-screen w-full overflow-x-hidden ${screen.className}`}
+      className={`stitch-screen w-full overflow-x-clip ${screen.className}`}
       data-stitch-screen={screenId}
       onClickCapture={handleClickCapture}
       onInputCapture={handleInputCapture}

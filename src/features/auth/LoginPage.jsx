@@ -49,7 +49,7 @@ export function LoginPage() {
           className="absolute inset-0 h-full w-full object-cover"
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#173d25]/85 via-[#173d25]/10 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#173d25]/75 via-[#173d25]/6 to-transparent" />
         <div className="absolute bottom-10 left-10 right-10 text-white">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/80">Rooted in the field</p>
           <h2 className="mt-3 max-w-md font-headline text-4xl font-bold leading-tight">Better market decisions start with better visibility.</h2>

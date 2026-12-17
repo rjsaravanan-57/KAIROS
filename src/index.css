@@ -165,6 +165,50 @@ a {
   outline-offset: 2px;
 }
 
+.kairos-glass-navbar {
+  border: 1px solid rgba(255, 255, 255, 0.68) !important;
+  background: linear-gradient(135deg, rgba(255, 253, 245, 0.46), rgba(240, 247, 233, 0.34)) !important;
+  box-shadow: 0 14px 36px rgba(24, 59, 42, 0.2), 0 2px 8px rgba(24, 59, 42, 0.08) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(175%) !important;
+  backdrop-filter: blur(24px) saturate(175%) !important;
+}
+
+.kairos-workspace-navbar {
+  position: sticky;
+  top: 84px;
+  z-index: 40;
+  width: calc(100% - 32px);
+  margin: 12px 16px 0;
+  border-radius: 18px;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .kairos-glass-navbar {
+    background: rgba(255, 253, 245, 0.96) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+.kairos-glass-navbar a.bg-primary {
+  color: #fff !important;
+}
+
+.stitch-screen :is(button, a, [role="button"]).bg-primary:focus-visible,
+.stitch-screen :is(button, a, [role="button"]).bg-primary-deep:focus-visible {
+  outline-color: #f5c542;
+}
+
+.stitch-screen :is(button, a, [role="button"]).bg-primary,
+.stitch-screen :is(button, a, [role="button"]).bg-primary-deep {
+  color: #fff !important;
+}
+
+.stitch-screen :is(button, a, [role="button"]).bg-primary :is(svg, i, span),
+.stitch-screen :is(button, a, [role="button"]).bg-primary-deep :is(svg, i, span) {
+  color: #fff !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -9,9 +9,9 @@ export function AuthLayout() {
   ]
 
   return (
-    <div className="min-h-screen overflow-x-hidden">
-      <header className="sticky top-3 z-50 mx-auto w-[calc(100%-24px)] max-w-[1320px] px-1">
-        <div className="flex min-h-[68px] items-center gap-3 rounded-full border border-white/80 bg-white/80 px-3 shadow-[0_12px_32px_rgba(24,59,42,0.12)] backdrop-blur-xl md:gap-5 md:px-5">
+    <div className="min-h-screen overflow-x-clip">
+      <header className="sticky top-3 z-50 mx-auto -mb-[68px] w-[calc(100%-24px)] max-w-[1320px] px-1">
+        <div className="kairos-glass-navbar flex min-h-[68px] items-center gap-3 rounded-full px-3 md:gap-5 md:px-5">
           <NavLink to="/" aria-label="KAIROS home" className="shrink-0"><BrandMark /></NavLink>
           <nav className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Primary">
             {links.map(([to, label]) => (

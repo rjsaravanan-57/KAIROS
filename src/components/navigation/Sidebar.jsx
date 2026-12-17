@@ -20,7 +20,7 @@ export function Sidebar({ items, label }) {
   }
 
   return (
-    <header className="sticky top-3 z-40 mx-auto mt-3 w-[calc(100%-24px)] max-w-[1400px] rounded-full border border-white/80 bg-white/85 px-3 py-2 shadow-[0_12px_32px_rgba(24,59,42,0.12)] backdrop-blur-xl md:px-4">
+    <header className="kairos-glass-navbar sticky top-3 z-50 mx-auto mt-3 w-[calc(100%-24px)] max-w-[1400px] rounded-full px-3 py-2 md:px-4">
       <div className="flex min-h-12 items-center gap-3 md:gap-5">
         <NavLink to="/" className="shrink-0 px-1">
             <BrandMark />
